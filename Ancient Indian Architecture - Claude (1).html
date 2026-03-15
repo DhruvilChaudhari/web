@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ancient Indian Architecture & Vastu Shastra</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream:     #FDF6E3;
+    --parchment: #F2E6CC;
+    --sand:      #E8D5AA;
+    --gold:      #C8922A;
+    --gold-light:#E8B84B;
+    --gold-pale: #F5E0A0;
+    --terracotta:#A0522D;
+    --deep:      #3D2B1F;
+    --maroon:    #6B2D2D;
+    --green-sage:#5A6B4A;
+    --shadow:    rgba(61,43,31,0.15);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999; opacity:0.4;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--parchment); }
+  ::-webkit-scrollbar-thumb { background:var(--gold); border-radius:3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 60px;
+    background:rgba(253,246,227,0.88);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(200,146,42,0.25);
+    transition:padding .4s;
+  }
+  nav.scrolled { padding:12px 60px; }
+
+  .nav-brand {
+    font-family:'Cinzel Decorative', serif;
+    font-size:1rem; font-weight:700;
+    color:var(--gold);
+    letter-spacing:.12em;
+    text-decoration:none;
+  }
+  .nav-brand span { color:var(--terracotta); }
+
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a {
+    font-family:'Cinzel', serif;
+    font-size:.72rem; letter-spacing:.18em;
+    color:var(--deep); text-decoration:none;
+    text-transform:uppercase;
+    position:relative; padding-bottom:3px;
+    transition:color .3s;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:0; left:0;
+    width:0; height:1px; background:var(--gold);
+    transition:width .35s;
+  }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-links a:hover::after { width:100%; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+    background: linear-gradient(160deg, #FDF6E3 0%, #F5E9C8 40%, #EDD9A3 100%);
+  }
+
+  /* Animated grid lines */
+  .hero-grid {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(200,146,42,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,146,42,.08) 1px, transparent 1px);
+    background-size:60px 60px;
+    animation:gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { 0%{transform:translateY(0)} 100%{transform:translateY(60px)} }
+
+  /* Big mandala bg */
+  .hero-mandala-bg {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:700px; height:700px;
+    opacity:.07;
+    animation:slowSpin 60s linear infinite;
+  }
+  @keyframes slowSpin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+  .hero-content {
+    position:relative; z-index:2;
+    text-align:center; padding:0 20px;
+  }
+
+  .hero-eyebrow {
+    font-family:'Cinzel', serif;
+    font-size:.78rem; letter-spacing:.4em;
+    color:var(--gold); text-transform:uppercase;
+    margin-bottom:22px;
+    opacity:0; transform:translateY(20px);
+    animation:fadeUp .8s .2s forwards;
+  }
+
+  .hero-title {
+    font-family:'Cinzel Decorative', serif;
+    font-size:clamp(2.4rem,6vw,5.2rem);
+    font-weight:900; line-height:1.12;
+    color:var(--deep);
+    margin-bottom:10px;
+    opacity:0; transform:translateY(30px);
+    animation:fadeUp .9s .45s forwards;
+  }
+  .hero-title .accent { color:var(--gold); }
+
+  .hero-subtitle {
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(1.1rem,2.2vw,1.6rem);
+    font-style:italic; font-weight:300;
+    color:var(--terracotta);
+    margin:16px 0 40px;
+    opacity:0; transform:translateY(20px);
+    animation:fadeUp .9s .65s forwards;
+  }
+
+  .hero-divider {
+    width:120px; height:2px;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin:0 auto 40px;
+    opacity:0; animation:fadeIn .9s .85s forwards;
+  }
+
+  .hero-cta {
+    display:inline-flex; gap:18px; flex-wrap:wrap; justify-content:center;
+    opacity:0; animation:fadeIn 1s 1.05s forwards;
+  }
+
+  .btn {
+    font-family:'Cinzel', serif;
+    font-size:.75rem; letter-spacing:.2em;
+    text-transform:uppercase; text-decoration:none;
+    padding:14px 36px; border-radius:2px;
+    transition:all .35s;
+    cursor:pointer;
+  }
+  .btn-primary {
+    background:var(--gold); color:#fff;
+    border:2px solid var(--gold);
+    box-shadow:0 4px 24px rgba(200,146,42,.3);
+  }
+  .btn-primary:hover {
+    background:transparent; color:var(--gold);
+    transform:translateY(-2px);
+    box-shadow:0 8px 32px rgba(200,146,42,.4);
+  }
+  .btn-outline {
+    background:transparent; color:var(--deep);
+    border:2px solid var(--deep);
+  }
+  .btn-outline:hover {
+    background:var(--deep); color:var(--cream);
+    transform:translateY(-2px);
+  }
+
+  /* floating ornaments */
+  .ornament {
+    position:absolute;
+    font-size:2rem; color:var(--gold);
+    opacity:.18; animation:floatOrn 6s ease-in-out infinite;
+  }
+  .ornament:nth-child(1){top:15%;left:8%;animation-delay:0s;}
+  .ornament:nth-child(2){top:70%;left:5%;animation-delay:1.5s;}
+  .ornament:nth-child(3){top:20%;right:7%;animation-delay:3s;}
+  .ornament:nth-child(4){bottom:18%;right:10%;animation-delay:4.5s;}
+  @keyframes floatOrn {
+    0%,100%{transform:translateY(0) rotate(0deg)}
+    50%{transform:translateY(-18px) rotate(8deg)}
+  }
+
+  .scroll-indicator {
+    position:absolute; bottom:36px; left:50%;
+    transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    opacity:0; animation:fadeIn 1s 1.6s forwards;
+  }
+  .scroll-indicator span {
+    font-family:'Cinzel',serif; font-size:.62rem;
+    letter-spacing:.25em; color:var(--gold); text-transform:uppercase;
+  }
+  .scroll-line {
+    width:1px; height:48px;
+    background:linear-gradient(var(--gold), transparent);
+    animation:scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.4;transform:scaleY(.5)}
+  }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeUp {
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes fadeIn { to{opacity:1} }
+
+  /* ─── SECTION BASE ─── */
+  section { position:relative; }
+
+  .section-label {
+    font-family:'Cinzel',serif; font-size:.68rem;
+    letter-spacing:.45em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .section-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.8rem,3.5vw,2.8rem);
+    font-weight:700; color:var(--deep);
+    line-height:1.2; margin-bottom:18px;
+  }
+  .section-title .accent { color:var(--gold); }
+  .section-body {
+    font-size:1.15rem; line-height:1.85;
+    font-weight:300; max-width:680px;
+    color:#5a4030;
+  }
+  .center { text-align:center; }
+  .section-body.center { margin:0 auto; }
+
+  .ornamental-line {
+    display:flex; align-items:center; gap:14px;
+    margin:20px 0 36px;
+  }
+  .ornamental-line.center { justify-content:center; }
+  .ornamental-line hr {
+    flex:1; border:none; border-top:1px solid var(--sand);
+    max-width:80px;
+  }
+  .ornamental-line .diamond {
+    width:8px; height:8px;
+    background:var(--gold); transform:rotate(45deg);
+    flex-shrink:0;
+  }
+
+  /* ─── INTRO SECTION ─── */
+  #about {
+    padding:120px 60px;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+  }
+  .about-grid {
+    max-width:1200px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:80px; align-items:center;
+  }
+  .about-image-wrap {
+    position:relative;
+  }
+  .about-image-wrap img {
+    width:100%; height:480px; object-fit:cover;
+    border-radius:4px;
+    box-shadow:0 20px 60px var(--shadow);
+  }
+  .about-image-wrap::before {
+    content:'';
+    position:absolute; top:-16px; left:-16px; right:16px; bottom:16px;
+    border:2px solid var(--gold-pale);
+    border-radius:4px; z-index:-1;
+    transition:transform .4s;
+  }
+  .about-image-wrap:hover::before { transform:translate(4px,-4px); }
+  .about-tag {
+    position:absolute; bottom:-20px; right:-20px;
+    background:var(--gold); color:#fff;
+    font-family:'Cinzel',serif; font-size:.7rem;
+    letter-spacing:.2em; text-transform:uppercase;
+    padding:12px 24px;
+    box-shadow:0 8px 24px rgba(200,146,42,.35);
+  }
+
+  /* ─── VASTU SECTION ─── */
+  #vastu {
+    padding:120px 60px;
+    background: var(--cream);
+  }
+  .vastu-inner { max-width:1200px; margin:0 auto; }
+  .vastu-header { margin-bottom:70px; }
+
+  .vastu-cards {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+
+  .vastu-card {
+    background: var(--parchment);
+    border:1px solid var(--sand);
+    border-radius:4px; padding:36px 28px;
+    text-align:center;
+    transition:all .4s;
+    position:relative; overflow:hidden;
+  }
+  .vastu-card::before {
+    content:''; position:absolute; top:0; left:0; right:0;
+    height:3px; background:linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .4s;
+  }
+  .vastu-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px var(--shadow); }
+  .vastu-card:hover::before { transform:scaleX(1); }
+
+  .card-icon {
+    font-size:2.4rem; margin-bottom:16px;
+    display:block;
+  }
+  .card-title {
+    font-family:'Cinzel',serif; font-size:.95rem;
+    font-weight:600; letter-spacing:.12em;
+    color:var(--gold); text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .card-text {
+    font-size:1rem; line-height:1.7;
+    color:#6B503C; font-weight:300;
+  }
+
+  /* ─── MANDALA SECTION ─── */
+  #mandala {
+    padding:120px 60px;
+    background:linear-gradient(160deg, var(--parchment) 0%, #EDD39A 50%, var(--parchment) 100%);
+    overflow:hidden;
+  }
+  .mandala-inner {
+    max-width:1200px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:80px; align-items:center;
+  }
+  .mandala-svg-wrap {
+    display:flex; justify-content:center;
+    position:relative;
+  }
+
+  /* ─── SVG MANDALA ─── */
+  .mandala-svg { width:420px; height:420px; }
+  .ring1 { animation:spin1 20s linear infinite; transform-origin:center; }
+  .ring2 { animation:spin2 15s linear infinite reverse; transform-origin:center; }
+  .ring3 { animation:spin3 10s linear infinite; transform-origin:center; }
+  .ring4 { animation:spin1 30s linear infinite reverse; transform-origin:center; }
+  @keyframes spin1 { to{transform:rotate(360deg)} }
+  @keyframes spin2 { to{transform:rotate(360deg)} }
+  @keyframes spin3 { to{transform:rotate(360deg)} }
+
+  /* ─── TEMPLES SECTION ─── */
+  #temples {
+    padding:120px 60px;
+    background: var(--cream);
+  }
+  .temples-inner { max-width:1300px; margin:0 auto; }
+  .temples-header { text-align:center; margin-bottom:70px; }
+
+  .temples-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+  }
+  .temple-card {
+    border-radius:4px; overflow:hidden;
+    box-shadow:0 8px 30px var(--shadow);
+    transition:all .4s;
+    background:var(--parchment);
+  }
+  .temple-card:hover { transform:translateY(-10px); box-shadow:0 24px 60px var(--shadow); }
+
+  .temple-img-wrap { position:relative; overflow:hidden; height:280px; }
+  .temple-img-wrap img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .7s;
+  }
+  .temple-card:hover .temple-img-wrap img { transform:scale(1.07); }
+  .temple-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(61,43,31,.7) 0%, transparent 55%);
+  }
+  .temple-badge {
+    position:absolute; top:16px; right:16px;
+    background:var(--gold); color:#fff;
+    font-family:'Cinzel',serif; font-size:.6rem;
+    letter-spacing:.18em; text-transform:uppercase;
+    padding:5px 12px;
+  }
+
+  .temple-info { padding:28px; }
+  .temple-name {
+    font-family:'Cinzel',serif; font-size:1.1rem;
+    font-weight:600; color:var(--deep);
+    margin-bottom:8px;
+  }
+  .temple-loc {
+    font-family:'Cormorant Garamond',serif;
+    font-size:.9rem; font-style:italic;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .temple-desc {
+    font-size:1rem; line-height:1.7;
+    color:#6B503C; font-weight:300;
+  }
+
+  /* ─── PRINCIPLES SECTION ─── */
+  #principles {
+    padding:120px 60px;
+    background:linear-gradient(180deg, var(--parchment) 0%, var(--cream) 100%);
+  }
+  .principles-inner { max-width:1200px; margin:0 auto; }
+  .principles-header { margin-bottom:70px; }
+
+  .principles-grid {
+    display:grid; grid-template-columns:repeat(2,1fr);
+    gap:40px;
+  }
+
+  .principle-item {
+    display:flex; gap:28px; align-items:flex-start;
+    padding:36px; background:var(--cream);
+    border:1px solid var(--sand); border-radius:4px;
+    transition:all .35s;
+  }
+  .principle-item:hover {
+    border-color:var(--gold-pale);
+    box-shadow:0 12px 40px var(--shadow);
+    transform:translateX(6px);
+  }
+  .principle-num {
+    font-family:'Cinzel Decorative',serif;
+    font-size:2.5rem; font-weight:900;
+    color:var(--gold-pale); line-height:1;
+    flex-shrink:0; min-width:50px;
+  }
+  .principle-content h3 {
+    font-family:'Cinzel',serif; font-size:1rem;
+    font-weight:600; letter-spacing:.1em;
+    color:var(--deep); margin-bottom:10px;
+    text-transform:uppercase;
+  }
+  .principle-content p {
+    font-size:1.05rem; line-height:1.75;
+    color:#6B503C; font-weight:300;
+  }
+
+  /* ─── GALLERY SECTION ─── */
+  #gallery {
+    padding:120px 60px;
+    background:var(--cream);
+  }
+  .gallery-inner { max-width:1300px; margin:0 auto; }
+  .gallery-header { text-align:center; margin-bottom:70px; }
+  .gallery-grid {
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap:16px;
+  }
+  .gallery-grid .g-item { overflow:hidden; border-radius:4px; position:relative; }
+  .gallery-grid .g-item img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .6s;
+    display:block;
+  }
+  .gallery-grid .g-item:hover img { transform:scale(1.06); }
+  .gallery-grid .g-item.tall { grid-row:span 2; }
+  .gallery-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(61,43,31,.5) 0%, transparent 60%);
+    opacity:0; transition:opacity .4s;
+    display:flex; align-items:flex-end; padding:20px;
+  }
+  .gallery-overlay span {
+    font-family:'Cinzel',serif; font-size:.72rem;
+    letter-spacing:.2em; text-transform:uppercase;
+    color:#fff;
+  }
+  .g-item:hover .gallery-overlay { opacity:1; }
+
+  /* ─── FACTS TICKER ─── */
+  .ticker-wrap {
+    background:var(--gold); overflow:hidden;
+    padding:14px 0;
+  }
+  .ticker {
+    display:flex; gap:60px;
+    animation:ticker 30s linear infinite;
+    white-space:nowrap;
+  }
+  .ticker-item {
+    font-family:'Cinzel',serif; font-size:.72rem;
+    letter-spacing:.22em; text-transform:uppercase;
+    color:#fff; flex-shrink:0;
+  }
+  .ticker-item::before { content:'◆  '; }
+  @keyframes ticker {
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding:80px 60px 40px;
+    background:var(--deep); color:var(--sand);
+  }
+  .footer-inner {
+    max-width:1200px; margin:0 auto;
+    display:grid; grid-template-columns:2fr 1fr 1fr;
+    gap:60px; margin-bottom:60px;
+  }
+  .footer-brand {
+    font-family:'Cinzel Decorative',serif;
+    font-size:1.2rem; color:var(--gold);
+    margin-bottom:18px;
+  }
+  .footer-body { font-size:1rem; line-height:1.8; color:#B8A090; font-weight:300; }
+  .footer-heading {
+    font-family:'Cinzel',serif; font-size:.72rem;
+    letter-spacing:.28em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:20px;
+  }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-links a {
+    color:#B8A090; text-decoration:none;
+    font-size:.95rem; transition:color .3s;
+  }
+  .footer-links a:hover { color:var(--gold-light); }
+  .footer-bottom {
+    border-top:1px solid rgba(255,255,255,.08);
+    padding-top:30px; text-align:center;
+    font-size:.85rem; color:#7A6050;
+    font-family:'Cinzel',serif; letter-spacing:.12em;
+  }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity:0; transform:translateY(40px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-left {
+    opacity:0; transform:translateX(-40px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal-left.visible { opacity:1; transform:translateX(0); }
+  .reveal-right {
+    opacity:0; transform:translateX(40px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal-right.visible { opacity:1; transform:translateX(0); }
+
+  .stagger-1 { transition-delay:.1s !important; }
+  .stagger-2 { transition-delay:.2s !important; }
+  .stagger-3 { transition-delay:.3s !important; }
+  .stagger-4 { transition-delay:.4s !important; }
+
+  /* ─── QUOTE SECTION ─── */
+  .quote-section {
+    padding:80px 60px;
+    background:var(--parchment);
+    text-align:center;
+  }
+  .quote-text {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.4rem,3vw,2.2rem);
+    font-style:italic; font-weight:300;
+    color:var(--deep); max-width:800px;
+    margin:0 auto 20px; line-height:1.65;
+  }
+  .quote-source {
+    font-family:'Cinzel',serif; font-size:.72rem;
+    letter-spacing:.3em; text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* ─── STEPWELLS & SECULAR ARCHITECTURE ─── */
+  #secular {
+    padding:120px 60px;
+    background: var(--cream);
+  }
+  .secular-inner { max-width:1200px; margin:0 auto; }
+  .secular-header { text-align:center; margin-bottom:70px; }
+
+  .secular-showcase {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:32px; margin-bottom:50px;
+  }
+  .showcase-item { position:relative; overflow:hidden; border-radius:4px; height:360px; }
+  .showcase-item img { width:100%; height:100%; object-fit:cover; transition:transform .7s; }
+  .showcase-item:hover img { transform:scale(1.05); }
+  .showcase-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(61,43,31,.75) 0%, transparent 50%);
+    display:flex; flex-direction:column; justify-content:flex-end; padding:28px;
+  }
+  .showcase-title {
+    font-family:'Cinzel',serif; font-size:1rem;
+    font-weight:600; color:#fff; letter-spacing:.1em;
+    margin-bottom:6px;
+  }
+  .showcase-sub { font-size:.92rem; font-style:italic; color:var(--gold-light); }
+
+  .secular-types { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .secular-type {
+    padding:32px 26px; background:var(--parchment);
+    border:1px solid var(--sand); border-radius:4px;
+    transition:all .35s;
+  }
+  .secular-type:hover { transform:translateY(-5px); box-shadow:0 16px 40px var(--shadow); }
+  .secular-type-icon { font-size:2rem; margin-bottom:14px; display:block; }
+  .secular-type-name {
+    font-family:'Cinzel',serif; font-size:.88rem;
+    letter-spacing:.15em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:10px;
+  }
+  .secular-type-desc { font-size:.98rem; line-height:1.75; color:#6B503C; font-weight:300; }
+
+  /* ─── SACRED GEOMETRY ─── */
+  #geometry {
+    padding:120px 60px;
+    background:linear-gradient(160deg, var(--parchment) 0%, #EDD39A 50%, var(--parchment) 100%);
+  }
+  .geometry-inner { max-width:1200px; margin:0 auto; }
+  .geometry-header { text-align:center; margin-bottom:70px; }
+
+  .geometry-grid {
+    display:grid; grid-template-columns:1fr 1fr 1fr;
+    gap:32px; margin-bottom:60px;
+  }
+  .geom-card {
+    background:var(--cream); border:1px solid var(--sand);
+    border-radius:4px; padding:32px; text-align:center; transition:all .35s;
+  }
+  .geom-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px var(--shadow); }
+  .geom-number {
+    font-family:'Cinzel Decorative',serif; font-size:3.5rem;
+    font-weight:900; color:var(--gold-pale); line-height:1;
+    margin-bottom:10px;
+  }
+  .geom-name {
+    font-family:'Cinzel',serif; font-size:.82rem;
+    letter-spacing:.2em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:14px;
+  }
+  .geom-desc { font-size:.98rem; line-height:1.75; color:#6B503C; font-weight:300; }
+
+  .geometry-prose {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:60px; align-items:start;
+  }
+  .geometry-prose-block h3 {
+    font-family:'Cinzel',serif; font-size:.98rem;
+    letter-spacing:.18em; text-transform:uppercase;
+    color:var(--deep); margin-bottom:16px;
+  }
+  .geometry-prose-block p {
+    font-size:1.05rem; line-height:1.85; color:#5a4030; font-weight:300;
+  }
+
+  /* ─── GLOSSARY ─── */
+  #glossary {
+    padding:120px 60px;
+    background:var(--deep);
+  }
+  .glossary-inner { max-width:1200px; margin:0 auto; }
+  .glossary-header { text-align:center; margin-bottom:70px; }
+  .glossary-header .section-label { color:var(--gold-light); }
+  .glossary-header .section-title { color:var(--cream); }
+  .glossary-header .section-body { color:var(--sand); margin:0 auto; }
+  .glossary-header .ornamental-line hr { border-color:rgba(200,146,42,.3); }
+
+  .glossary-search-wrap {
+    max-width:440px; margin:0 auto 50px;
+    position:relative;
+  }
+  .glossary-search {
+    width:100%; padding:14px 20px 14px 44px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(200,146,42,.3);
+    border-radius:2px; color:var(--cream);
+    font-family:'Cormorant Garamond',serif; font-size:1.05rem;
+    outline:none; transition:border-color .3s;
+  }
+  .glossary-search::placeholder { color:rgba(232,208,170,.4); }
+  .glossary-search:focus { border-color:var(--gold); }
+  .glossary-search-icon {
+    position:absolute; left:14px; top:50%;
+    transform:translateY(-50%); color:var(--gold); opacity:.6;
+    font-size:1rem; pointer-events:none;
+  }
+
+  .glossary-grid {
+    display:grid; grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  .glossary-item {
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(200,146,42,.15);
+    border-radius:4px; padding:22px 26px;
+    transition:all .3s;
+  }
+  .glossary-item:hover { background:rgba(255,255,255,.07); border-color:rgba(200,146,42,.3); }
+  .glossary-item.hidden { display:none; }
+  .glossary-term {
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:8px; flex-wrap:wrap;
+  }
+  .term-word {
+    font-family:'Cinzel',serif; font-size:.9rem;
+    font-weight:600; letter-spacing:.1em;
+    color:var(--gold-light);
+  }
+  .term-sanskrit {
+    font-family:'Cormorant Garamond',serif; font-size:1rem;
+    font-style:italic; color:var(--gold); opacity:.75;
+  }
+  .term-def { font-size:.95rem; line-height:1.7; color:#B8A090; font-weight:300; }
+
+  /* ─── LIVING LEGACY ─── */
+  #legacy {
+    padding:120px 60px;
+    background:linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+  }
+  .legacy-inner { max-width:1200px; margin:0 auto; }
+  .legacy-header { text-align:center; margin-bottom:70px; }
+
+  .legacy-split {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:80px; align-items:start; margin-bottom:60px;
+  }
+  .legacy-text h3 {
+    font-family:'Cinzel',serif; font-size:1rem;
+    letter-spacing:.18em; text-transform:uppercase;
+    color:var(--deep); margin-bottom:14px;
+  }
+  .legacy-text p {
+    font-size:1.08rem; line-height:1.87; color:#5a4030;
+    font-weight:300; margin-bottom:20px;
+  }
+  .legacy-image { position:relative; }
+  .legacy-image img {
+    width:100%; height:420px; object-fit:cover;
+    border-radius:4px; box-shadow:0 20px 60px var(--shadow);
+  }
+  .legacy-image-caption {
+    position:absolute; bottom:-16px; left:24px;
+    background:var(--gold); color:#fff;
+    font-family:'Cinzel',serif; font-size:.65rem;
+    letter-spacing:.18em; text-transform:uppercase;
+    padding:8px 18px;
+  }
+
+  .legacy-influences {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:24px; margin-top:60px;
+  }
+  .influence-card {
+    text-align:center; padding:30px 20px;
+    background:var(--cream); border:1px solid var(--sand); border-radius:4px;
+    transition:all .35s;
+  }
+  .influence-card:hover { transform:translateY(-5px); box-shadow:0 14px 40px var(--shadow); }
+  .influence-flag { font-size:2.4rem; margin-bottom:12px; display:block; }
+  .influence-country {
+    font-family:'Cinzel',serif; font-size:.78rem;
+    letter-spacing:.2em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:8px;
+  }
+  .influence-desc { font-size:.92rem; line-height:1.7; color:#6B503C; font-weight:300; }
+
+  /* ─── ARCHITECTURAL STYLES SECTION ─── */
+  #styles {
+    padding:120px 60px;
+    background:linear-gradient(180deg, var(--cream) 0%, var(--parchment) 100%);
+  }
+  .styles-inner { max-width:1200px; margin:0 auto; }
+  .styles-header { text-align:center; margin-bottom:70px; }
+
+  .styles-tabs {
+    display:flex; justify-content:center; gap:6px;
+    margin-bottom:50px; flex-wrap:wrap;
+  }
+  .style-tab {
+    font-family:'Cinzel',serif; font-size:.68rem;
+    letter-spacing:.18em; text-transform:uppercase;
+    padding:10px 22px; border:1px solid var(--sand);
+    background:transparent; color:var(--deep);
+    cursor:pointer; transition:all .3s; border-radius:2px;
+  }
+  .style-tab.active, .style-tab:hover {
+    background:var(--gold); color:#fff; border-color:var(--gold);
+  }
+
+  .style-panel { display:none; }
+  .style-panel.active { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+
+  .style-img-wrap { position:relative; }
+  .style-img-wrap img { width:100%; height:380px; object-fit:cover; border-radius:4px; box-shadow:0 20px 60px var(--shadow); }
+  .style-img-wrap::after {
+    content:''; position:absolute; bottom:-10px; right:-10px;
+    width:60%; height:60%; border:2px solid var(--gold-pale);
+    border-radius:4px; z-index:-1;
+  }
+  .style-details { padding-top:10px; }
+  .style-name {
+    font-family:'Cinzel Decorative',serif; font-size:1.6rem;
+    color:var(--deep); margin-bottom:8px;
+  }
+  .style-region {
+    font-family:'Cinzel',serif; font-size:.72rem;
+    letter-spacing:.25em; color:var(--gold);
+    text-transform:uppercase; margin-bottom:20px;
+  }
+  .style-body { font-size:1.05rem; line-height:1.85; color:#6B503C; font-weight:300; margin-bottom:18px; }
+  .style-features { list-style:none; margin-top:20px; display:flex; flex-direction:column; gap:10px; }
+  .style-features li {
+    font-size:.98rem; line-height:1.65; color:#5a4030; font-weight:300;
+    padding-left:20px; position:relative;
+  }
+  .style-features li::before {
+    content:'◆'; position:absolute; left:0; top:2px;
+    font-size:.5rem; color:var(--gold);
+  }
+
+  /* ─── SACRED TEXTS SECTION ─── */
+  #texts {
+    padding:120px 60px;
+    background:var(--deep);
+  }
+  .texts-inner { max-width:1200px; margin:0 auto; }
+  .texts-header { text-align:center; margin-bottom:70px; }
+  .texts-header .section-label { color:var(--gold-light); }
+  .texts-header .section-title { color:var(--cream); }
+  .texts-header .section-body { color:var(--sand); margin:0 auto; }
+  .texts-header .ornamental-line hr { border-color:rgba(200,146,42,.3); }
+
+  .texts-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .text-card {
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(200,146,42,.2);
+    border-radius:4px; padding:36px 28px;
+    transition:all .4s; position:relative; overflow:hidden;
+  }
+  .text-card::after {
+    content:''; position:absolute; bottom:0; left:0; right:0;
+    height:2px; background:linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform:scaleX(0); transform-origin:left; transition:transform .4s;
+  }
+  .text-card:hover { background:rgba(255,255,255,.07); transform:translateY(-6px); }
+  .text-card:hover::after { transform:scaleX(1); }
+  .text-sanskrit {
+    font-family:'Cormorant Garamond',serif; font-size:1.5rem;
+    font-style:italic; color:var(--gold-light);
+    margin-bottom:6px;
+  }
+  .text-title {
+    font-family:'Cinzel',serif; font-size:.85rem;
+    letter-spacing:.18em; color:var(--gold);
+    text-transform:uppercase; margin-bottom:16px;
+  }
+  .text-period {
+    font-size:.82rem; color:var(--sand); opacity:.6;
+    font-style:italic; margin-bottom:16px;
+    font-family:'Cormorant Garamond',serif;
+  }
+  .text-desc { font-size:1rem; line-height:1.75; color:#B8A090; font-weight:300; }
+
+  /* ─── TIMELINE SECTION ─── */
+  #timeline {
+    padding:120px 60px;
+    background:linear-gradient(180deg, var(--parchment) 0%, var(--cream) 100%);
+  }
+  .timeline-inner { max-width:1000px; margin:0 auto; }
+  .timeline-header { text-align:center; margin-bottom:70px; }
+
+  .timeline-track { position:relative; padding:0 0 20px; }
+  .timeline-track::before {
+    content:''; position:absolute; left:50%; top:0; bottom:0;
+    width:1px; background:linear-gradient(var(--gold), transparent);
+    transform:translateX(-50%);
+  }
+  .tl-item {
+    display:grid; grid-template-columns:1fr 60px 1fr;
+    gap:0; margin-bottom:50px; align-items:start;
+  }
+  .tl-item:nth-child(even) .tl-left { order:3; }
+  .tl-item:nth-child(even) .tl-dot  { order:2; }
+  .tl-item:nth-child(even) .tl-right { order:1; }
+
+  .tl-left, .tl-right { padding:0 30px; }
+  .tl-left { text-align:right; }
+  .tl-right { text-align:left; }
+  .tl-left.empty, .tl-right.empty { visibility:hidden; }
+
+  .tl-dot {
+    display:flex; flex-direction:column; align-items:center;
+    padding-top:6px;
+  }
+  .tl-dot-inner {
+    width:14px; height:14px;
+    background:var(--gold); border-radius:50%;
+    border:3px solid var(--cream);
+    box-shadow:0 0 0 2px var(--gold);
+    flex-shrink:0;
+  }
+
+  .tl-era {
+    font-family:'Cinzel Decorative',serif; font-size:1rem;
+    color:var(--gold); margin-bottom:4px;
+  }
+  .tl-name {
+    font-family:'Cinzel',serif; font-size:.9rem;
+    font-weight:600; color:var(--deep);
+    letter-spacing:.08em; margin-bottom:8px;
+  }
+  .tl-desc { font-size:.95rem; line-height:1.7; color:#6B503C; font-weight:300; }
+
+  /* ─── SCULPTURAL ARTS SECTION ─── */
+  #sculpture {
+    padding:120px 60px;
+    background:var(--cream);
+  }
+  .sculpture-inner { max-width:1200px; margin:0 auto; }
+  .sculpture-header { text-align:center; margin-bottom:70px; }
+
+  .sculpture-grid {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+    margin-bottom:60px;
+  }
+  .sculpture-item {
+    text-align:center; padding:32px 20px;
+    background:var(--parchment); border:1px solid var(--sand);
+    border-radius:4px; transition:all .35s;
+  }
+  .sculpture-item:hover { transform:translateY(-6px); box-shadow:0 16px 40px var(--shadow); }
+  .sculpture-glyph {
+    font-size:2.8rem; display:block; margin-bottom:14px;
+  }
+  .sculpture-name {
+    font-family:'Cinzel',serif; font-size:.82rem;
+    letter-spacing:.15em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:10px;
+  }
+  .sculpture-desc { font-size:.95rem; line-height:1.7; color:#6B503C; font-weight:300; }
+
+  .sculpture-prose {
+    display:grid; grid-template-columns:1fr 1fr; gap:50px;
+    align-items:start;
+  }
+  .sculpture-prose-text { font-size:1.1rem; line-height:1.85; color:#5a4030; font-weight:300; }
+  .sculpture-prose-text + .sculpture-prose-text { border-left:2px solid var(--gold-pale); padding-left:50px; }
+
+  /* ─── BUILDERS SECTION ─── */
+  #builders {
+    padding:120px 60px;
+    background:linear-gradient(160deg, var(--parchment) 0%, #EDD39A 50%, var(--parchment) 100%);
+  }
+  .builders-inner { max-width:1200px; margin:0 auto; }
+  .builders-header { text-align:center; margin-bottom:70px; }
+  .builders-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .builder-card {
+    background:var(--cream); border:1px solid var(--sand);
+    border-radius:4px; padding:36px 28px; transition:all .35s;
+    position:relative;
+  }
+  .builder-card:hover { box-shadow:0 16px 50px var(--shadow); transform:translateY(-6px); }
+  .builder-dynasty {
+    font-family:'Cinzel',serif; font-size:.65rem;
+    letter-spacing:.3em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:10px;
+  }
+  .builder-name {
+    font-family:'Cinzel Decorative',serif; font-size:1.15rem;
+    color:var(--deep); margin-bottom:6px;
+  }
+  .builder-period {
+    font-size:.88rem; font-style:italic;
+    color:var(--terracotta); margin-bottom:16px;
+    font-family:'Cormorant Garamond',serif;
+  }
+  .builder-desc { font-size:1rem; line-height:1.75; color:#6B503C; font-weight:300; margin-bottom:16px; }
+  .builder-monument {
+    font-family:'Cinzel',serif; font-size:.68rem;
+    letter-spacing:.15em; color:var(--gold);
+    text-transform:uppercase; opacity:.8;
+  }
+  .builder-monument::before { content:'✦  '; }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:1024px){
+    .vastu-cards { grid-template-columns:repeat(2,1fr); }
+    .temples-grid { grid-template-columns:repeat(2,1fr); }
+    .about-grid, .mandala-inner, .style-panel.active { grid-template-columns:1fr; gap:50px; }
+    .principles-grid { grid-template-columns:1fr; }
+    nav { padding:16px 30px; }
+    .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .gallery-grid .g-item.tall { grid-row:auto; }
+    .footer-inner { grid-template-columns:1fr 1fr; gap:40px; }
+    .texts-grid { grid-template-columns:repeat(2,1fr); }
+    .builders-grid { grid-template-columns:repeat(2,1fr); }
+    .sculpture-grid { grid-template-columns:repeat(2,1fr); }
+    .sculpture-prose { grid-template-columns:1fr; }
+    .sculpture-prose-text + .sculpture-prose-text { border-left:none; padding-left:0; border-top:2px solid var(--gold-pale); padding-top:30px; }
+    .secular-types { grid-template-columns:repeat(2,1fr); }
+    .geometry-grid { grid-template-columns:repeat(2,1fr); }
+    .geometry-prose { grid-template-columns:1fr; }
+    .legacy-split { grid-template-columns:1fr; gap:50px; }
+    .legacy-influences { grid-template-columns:repeat(2,1fr); }
+    .glossary-grid { grid-template-columns:1fr; }
+  }
+  @media(max-width:680px){
+    .vastu-cards, .temples-grid { grid-template-columns:1fr; }
+    #about, #vastu, #mandala, #temples, #principles, #gallery,
+    #styles, #texts, #timeline, #sculpture, #builders,
+    #secular, #geometry, #glossary, #legacy { padding:80px 24px; }
+    .gallery-grid { grid-template-columns:1fr; }
+    .nav-links { display:none; }
+    footer { padding:60px 24px 30px; }
+    .footer-inner { grid-template-columns:1fr; }
+    .texts-grid, .builders-grid, .sculpture-grid,
+    .secular-types, .geometry-grid, .legacy-influences { grid-template-columns:1fr; }
+    .timeline-track::before { left:24px; }
+    .tl-item { grid-template-columns:0 40px 1fr; }
+    .tl-item:nth-child(even) .tl-left { order:1; }
+    .tl-item:nth-child(even) .tl-dot  { order:2; }
+    .tl-item:nth-child(even) .tl-right { order:3; }
+    .tl-left { display:none; }
+    .tl-dot { align-items:flex-start; padding-left:0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HOSTING GUIDE BANNER -->
+<div id="host-banner" style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#3D2B1F;color:#F5E0A0;font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.12em;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:2px solid #C8922A;flex-wrap:wrap;">
+  <span>📡 &nbsp;<strong>To publish this website:</strong> &nbsp;Go to <a href="https://app.netlify.com/drop" target="_blank" style="color:#E8B84B;text-decoration:underline;">netlify.com/drop</a> → drag &amp; drop this HTML file → get an instant public link!</span>
+  <button onclick="document.getElementById('host-banner').remove()" style="background:#C8922A;border:none;color:#fff;padding:6px 18px;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.15em;cursor:pointer;border-radius:2px;white-space:nowrap;">✕ Dismiss</button>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">Shilpa<span>Shastra</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Origins</a></li>
+    <li><a href="#vastu">Vastu</a></li>
+    <li><a href="#mandala">Mandala</a></li>
+    <li><a href="#temples">Temples</a></li>
+    <li><a href="#styles">Styles</a></li>
+    <li><a href="#principles">Principles</a></li>
+    <li><a href="#builders">Builders</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#secular">Stepwells</a></li>
+    <li><a href="#geometry">Geometry</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+
+  <!-- Big Mandala BG -->
+  <svg class="hero-mandala-bg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C8922A" stroke-width="0.5">
+      <circle cx="200" cy="200" r="190"/>
+      <circle cx="200" cy="200" r="160"/>
+      <circle cx="200" cy="200" r="130"/>
+      <circle cx="200" cy="200" r="100"/>
+      <circle cx="200" cy="200" r="70"/>
+      <circle cx="200" cy="200" r="40"/>
+      <circle cx="200" cy="200" r="15"/>
+      <!-- petals -->
+      <path d="M200 10 Q220 90 200 190 Q180 90 200 10Z"/>
+      <path d="M200 10 Q220 90 200 190 Q180 90 200 10Z" transform="rotate(45 200 200)"/>
+      <path d="M200 10 Q220 90 200 190 Q180 90 200 10Z" transform="rotate(90 200 200)"/>
+      <path d="M200 10 Q220 90 200 190 Q180 90 200 10Z" transform="rotate(135 200 200)"/>
+      <path d="M200 10 Q220 90 200 190 Q180 90 200 10Z" transform="rotate(180 200 200)"/>
+      <path d="M200 10 Q220 90 200 190 Q180 90 200 10Z" transform="rotate(225 200 200)"/>
+      <path d="M200 10 Q220 90 200 190 Q180 90 200 10Z" transform="rotate(270 200 200)"/>
+      <path d="M200 10 Q220 90 200 190 Q180 90 200 10Z" transform="rotate(315 200 200)"/>
+    </g>
+  </svg>
+
+  <!-- Floating ornaments -->
+  <div class="ornament">✦</div>
+  <div class="ornament">◈</div>
+  <div class="ornament">✦</div>
+  <div class="ornament">◈</div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">The Sacred Science of Space</p>
+    <h1 class="hero-title">Ancient Indian<br><span class="accent">Architecture</span><br>&amp; Vastu Shastra</h1>
+    <p class="hero-subtitle">Where cosmic order meets mortal stone</p>
+    <div class="hero-divider"></div>
+    <div class="hero-cta">
+      <a href="#about" class="btn btn-primary">Explore the Origins</a>
+      <a href="#temples" class="btn btn-outline">Sacred Temples</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Manasara Shilpa Shastra</span>
+    <span class="ticker-item">Vastu Purusha Mandala</span>
+    <span class="ticker-item">Nagara Style Architecture</span>
+    <span class="ticker-item">Dravidian Gopuram</span>
+    <span class="ticker-item">Panchabhuta Elements</span>
+    <span class="ticker-item">Stambha &amp; Shikhara</span>
+    <span class="ticker-item">Brahmasthana — Sacred Center</span>
+    <span class="ticker-item">Sapta Bhumi — Seven Floors</span>
+    <span class="ticker-item">Nataraja — Dance of Shiva</span>
+    <span class="ticker-item">Rekha Deul — Kalinga Tower</span>
+    <span class="ticker-item">Hoysala Stellate Plan</span>
+    <span class="ticker-item">Aayadi Shadavarga Formula</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Manasara Shilpa Shastra</span>
+    <span class="ticker-item">Vastu Purusha Mandala</span>
+    <span class="ticker-item">Nagara Style Architecture</span>
+    <span class="ticker-item">Dravidian Gopuram</span>
+    <span class="ticker-item">Panchabhuta Elements</span>
+    <span class="ticker-item">Stambha &amp; Shikhara</span>
+    <span class="ticker-item">Brahmasthana — Sacred Center</span>
+    <span class="ticker-item">Sapta Bhumi — Seven Floors</span>
+    <span class="ticker-item">Nataraja — Dance of Shiva</span>
+    <span class="ticker-item">Rekha Deul — Kalinga Tower</span>
+    <span class="ticker-item">Hoysala Stellate Plan</span>
+    <span class="ticker-item">Aayadi Shadavarga Formula</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap reveal-left">
+      <img
+        src="images/kandariya_mahadeva_temple.png"
+        alt="Kandariya Mahadeva Temple, Khajuraho"
+        loading="lazy"
+      />
+      <div class="about-tag">Khajuraho, 10th Century</div>
+    </div>
+    <div class="reveal-right">
+      <p class="section-label">Origins &amp; Philosophy</p>
+      <h2 class="section-title">The Divine <span class="accent">Blueprint</span> of India</h2>
+      <div class="ornamental-line">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body">
+        Ancient Indian architecture, known as <em>Vaastu Vidya</em>, is one of the world's oldest traditions of built form — a sacred science integrating cosmology, mathematics, astronomy, and spirituality into stone.
+      </p>
+      <br/>
+      <p class="section-body">
+        Codified in texts like the <em>Manasara</em>, <em>Mayamata</em>, and the <em>Arthashastra</em>, this tradition guided master craftsmen called <strong>Sthapatis</strong> to channel cosmic energies through precise proportional systems, cardinal orientations, and ritual consecration — creating structures designed to be living embodiments of the universe itself.
+      </p>
+      <br/>
+      <p class="section-body">
+        From the rock-cut caves of Ajanta (2nd century BCE) to the towering shikharas of Khajuraho (10th century CE), these monuments stand as testament to an unbroken 3,000-year design tradition.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- VASTU SHASTRA -->
+<section id="vastu">
+  <div class="vastu-inner">
+    <div class="vastu-header reveal">
+      <p class="section-label">The Ancient Science</p>
+      <h2 class="section-title center">Vastu <span class="accent">Shastra</span></h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        Vastu Shastra (वास्तु शास्त्र) is the traditional Hindu system of architecture and spatial arrangement. Derived from <em>vastu</em> (dwelling place) and <em>shastra</em> (science or teaching), it governs how structures should be oriented, proportioned and positioned to harmonise with natural forces.
+      </p>
+    </div>
+    <div class="vastu-cards">
+      <div class="vastu-card reveal stagger-1">
+        <span class="card-icon">🌬</span>
+        <p class="card-title">Vayu — Air</p>
+        <p class="card-text">North-west zones are governed by wind. Proper ventilation and open corridors here ensure healthy circulation of prana throughout the dwelling.</p>
+      </div>
+      <div class="vastu-card reveal stagger-2">
+        <span class="card-icon">🔥</span>
+        <p class="card-title">Agni — Fire</p>
+        <p class="card-text">The south-east corner is the realm of Agni, the fire deity. Kitchens, hearths, and electrical installations are ideally placed in this quadrant.</p>
+      </div>
+      <div class="vastu-card reveal stagger-3">
+        <span class="card-icon">💧</span>
+        <p class="card-title">Jal — Water</p>
+        <p class="card-text">North-east is the domain of Jal, the water element. Wells, water bodies, and puja rooms belong here to invite prosperity and clarity of mind.</p>
+      </div>
+      <div class="vastu-card reveal stagger-4">
+        <span class="card-icon">🏔</span>
+        <p class="card-title">Prithvi — Earth</p>
+        <p class="card-text">South-west anchors the heavy earth element. Master bedrooms and storage are placed here for stability, grounding, and protection of the household.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANDALA -->
+<section id="mandala">
+  <div class="mandala-inner">
+    <div class="mandala-svg-wrap reveal-left">
+      <!-- Animated Vastu Purusha Mandala SVG -->
+      <svg class="mandala-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bg-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#F5E0A0" stop-opacity=".6"/>
+            <stop offset="100%" stop-color="#EDD9A3" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="210" cy="210" r="200" fill="url(#bg-grad)"/>
+
+        <!-- Static base grid -->
+        <g fill="none" stroke="#C8922A" stroke-width="0.8" opacity=".35">
+          <rect x="60" y="60" width="300" height="300"/>
+          <line x1="60" y1="160" x2="360" y2="160"/>
+          <line x1="60" y1="210" x2="360" y2="210"/>
+          <line x1="60" y1="260" x2="360" y2="260"/>
+          <line x1="160" y1="60" x2="160" y2="360"/>
+          <line x1="210" y1="60" x2="210" y2="360"/>
+          <line x1="260" y1="60" x2="260" y2="360"/>
+        </g>
+
+        <!-- Ring 4 — outermost petals -->
+        <g class="ring4" fill="none" stroke="#A0522D" stroke-width="1" opacity=".25">
+          <circle cx="210" cy="210" r="195"/>
+          <circle cx="210" cy="210" r="180"/>
+          <path d="M210 15 Q240 100 210 195 Q180 100 210 15Z" fill="#C8922A" fill-opacity=".06"/>
+          <path d="M210 15 Q240 100 210 195 Q180 100 210 15Z" fill="#C8922A" fill-opacity=".06" transform="rotate(60 210 210)"/>
+          <path d="M210 15 Q240 100 210 195 Q180 100 210 15Z" fill="#C8922A" fill-opacity=".06" transform="rotate(120 210 210)"/>
+          <path d="M210 15 Q240 100 210 195 Q180 100 210 15Z" fill="#C8922A" fill-opacity=".06" transform="rotate(180 210 210)"/>
+          <path d="M210 15 Q240 100 210 195 Q180 100 210 15Z" fill="#C8922A" fill-opacity=".06" transform="rotate(240 210 210)"/>
+          <path d="M210 15 Q240 100 210 195 Q180 100 210 15Z" fill="#C8922A" fill-opacity=".06" transform="rotate(300 210 210)"/>
+        </g>
+
+        <!-- Ring 3 -->
+        <g class="ring3" fill="none" stroke="#C8922A" stroke-width="1.2" opacity=".5">
+          <circle cx="210" cy="210" r="140"/>
+          <path d="M210 70 Q240 140 210 200 Q180 140 210 70Z" fill="#C8922A" fill-opacity=".1"/>
+          <path d="M210 70 Q240 140 210 200 Q180 140 210 70Z" fill="#C8922A" fill-opacity=".1" transform="rotate(45 210 210)"/>
+          <path d="M210 70 Q240 140 210 200 Q180 140 210 70Z" fill="#C8922A" fill-opacity=".1" transform="rotate(90 210 210)"/>
+          <path d="M210 70 Q240 140 210 200 Q180 140 210 70Z" fill="#C8922A" fill-opacity=".1" transform="rotate(135 210 210)"/>
+          <path d="M210 70 Q240 140 210 200 Q180 140 210 70Z" fill="#C8922A" fill-opacity=".1" transform="rotate(180 210 210)"/>
+          <path d="M210 70 Q240 140 210 200 Q180 140 210 70Z" fill="#C8922A" fill-opacity=".1" transform="rotate(225 210 210)"/>
+          <path d="M210 70 Q240 140 210 200 Q180 140 210 70Z" fill="#C8922A" fill-opacity=".1" transform="rotate(270 210 210)"/>
+          <path d="M210 70 Q240 140 210 200 Q180 140 210 70Z" fill="#C8922A" fill-opacity=".1" transform="rotate(315 210 210)"/>
+        </g>
+
+        <!-- Ring 2 — lotus inner -->
+        <g class="ring2" fill="none" stroke="#C8922A" stroke-width="1.5" opacity=".7">
+          <circle cx="210" cy="210" r="90"/>
+          <path d="M210 120 Q230 165 210 200 Q190 165 210 120Z" fill="#C8922A" fill-opacity=".18"/>
+          <path d="M210 120 Q230 165 210 200 Q190 165 210 120Z" fill="#C8922A" fill-opacity=".18" transform="rotate(45 210 210)"/>
+          <path d="M210 120 Q230 165 210 200 Q190 165 210 120Z" fill="#C8922A" fill-opacity=".18" transform="rotate(90 210 210)"/>
+          <path d="M210 120 Q230 165 210 200 Q190 165 210 120Z" fill="#C8922A" fill-opacity=".18" transform="rotate(135 210 210)"/>
+          <path d="M210 120 Q230 165 210 200 Q190 165 210 120Z" fill="#C8922A" fill-opacity=".18" transform="rotate(180 210 210)"/>
+          <path d="M210 120 Q230 165 210 200 Q190 165 210 120Z" fill="#C8922A" fill-opacity=".18" transform="rotate(225 210 210)"/>
+          <path d="M210 120 Q230 165 210 200 Q190 165 210 120Z" fill="#C8922A" fill-opacity=".18" transform="rotate(270 210 210)"/>
+          <path d="M210 120 Q230 165 210 200 Q190 165 210 120Z" fill="#C8922A" fill-opacity=".18" transform="rotate(315 210 210)"/>
+        </g>
+
+        <!-- Ring 1 — innermost -->
+        <g class="ring1" fill="none" stroke="#A0522D" stroke-width="2" opacity=".9">
+          <circle cx="210" cy="210" r="44"/>
+          <circle cx="210" cy="210" r="30"/>
+          <path d="M210 166 Q220 188 210 210 Q200 188 210 166Z" fill="#A0522D" fill-opacity=".35"/>
+          <path d="M210 166 Q220 188 210 210 Q200 188 210 166Z" fill="#A0522D" fill-opacity=".35" transform="rotate(90 210 210)"/>
+          <path d="M210 166 Q220 188 210 210 Q200 188 210 166Z" fill="#A0522D" fill-opacity=".35" transform="rotate(180 210 210)"/>
+          <path d="M210 166 Q220 188 210 210 Q200 188 210 166Z" fill="#A0522D" fill-opacity=".35" transform="rotate(270 210 210)"/>
+        </g>
+
+        <!-- Center dot — Brahmasthana -->
+        <circle cx="210" cy="210" r="10" fill="#C8922A" opacity=".9"/>
+        <circle cx="210" cy="210" r="5" fill="#3D2B1F"/>
+
+        <!-- Direction labels -->
+        <text x="210" y="28" text-anchor="middle" font-family="Cinzel, serif" font-size="11" fill="#A0522D" font-weight="600">N</text>
+        <text x="210" y="405" text-anchor="middle" font-family="Cinzel, serif" font-size="11" fill="#A0522D" font-weight="600">S</text>
+        <text x="18" y="214" text-anchor="middle" font-family="Cinzel, serif" font-size="11" fill="#A0522D" font-weight="600">W</text>
+        <text x="400" y="214" text-anchor="middle" font-family="Cinzel, serif" font-size="11" fill="#A0522D" font-weight="600">E</text>
+
+        <!-- Zone labels -->
+        <text x="210" y="52" text-anchor="middle" font-family="Cinzel, serif" font-size="8" fill="#C8922A" opacity=".8">Soma / Kubera</text>
+        <text x="360" y="214" text-anchor="middle" font-family="Cinzel, serif" font-size="8" fill="#C8922A" opacity=".8">Surya</text>
+        <text x="210" y="388" text-anchor="middle" font-family="Cinzel, serif" font-size="8" fill="#C8922A" opacity=".8">Yama</text>
+        <text x="55" y="214" text-anchor="middle" font-family="Cinzel, serif" font-size="8" fill="#C8922A" opacity=".8">Varuna</text>
+        <text x="210" y="220" text-anchor="middle" font-family="Cinzel, serif" font-size="8" fill="#3D2B1F" font-weight="700">Brahma</text>
+      </svg>
+    </div>
+
+    <div class="reveal-right">
+      <p class="section-label">The Sacred Grid</p>
+      <h2 class="section-title">Vastu Purusha <span class="accent">Mandala</span></h2>
+      <div class="ornamental-line">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body">
+        The <em>Vastu Purusha Mandala</em> is the cosmic diagram at the heart of all Vastu-based buildings. It depicts a human figure (Purusha) face-down within a grid of 64 or 81 squares — each cell ruled by a different deity.
+      </p>
+      <br/>
+      <p class="section-body">
+        The central zone, <strong>Brahmasthana</strong>, is sacred to Brahma and must always remain open — as a courtyard, inner sanctum, or at minimum a symbolic threshold. This single rule gave birth to the distinctive inner courtyards of India's great temple complexes.
+      </p>
+      <br/>
+      <p class="section-body">
+        Eight directional guardians (<em>Ashtadikpalas</em>) — Indra, Agni, Yama, Nirrti, Varuna, Vayu, Kubera, and Ishana — govern the cardinal and intercardinal zones, each prescribing which activities are auspicious in their realm.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <p class="quote-text reveal">
+    "As is the human body, so is the cosmic body. As is the human mind, so is the cosmic mind. As is the microcosm, so is the macrocosm."
+  </p>
+  <p class="quote-source reveal">— The Upanishads</p>
+</div>
+
+<!-- TEMPLES -->
+<section id="temples">
+  <div class="temples-inner">
+    <div class="temples-header reveal">
+      <p class="section-label">Masterworks in Stone</p>
+      <h2 class="section-title">Sacred <span class="accent">Temples</span> of India</h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        From the curved Nagara shikharas of the North to the towering Dravidian gopurams of the South, each temple is a sculpted mountain of the gods — a three-dimensional Vastu Mandala expressed in granite, sandstone, and devotion.
+      </p>
+    </div>
+    <div class="temples-grid">
+      <div class="temple-card reveal stagger-1">
+        <div class="temple-img-wrap">
+          <img src="images/kandariya_mahadeva_temple.png" alt="Kandariya Mahadeva Temple Khajuraho" loading="lazy"/>
+          <div class="temple-overlay"></div>
+          <div class="temple-badge">Nagara Style</div>
+        </div>
+        <div class="temple-info">
+          <h3 class="temple-name">Kandariya Mahadeva Temple</h3>
+          <p class="temple-loc">📍 Khajuraho, Madhya Pradesh · c. 1025–1050 CE</p>
+          <p class="temple-desc">The crown jewel of Chandela architecture rises 31 metres with 84 smaller shikharas cascading around it — a sculptural mountain of Shiva adorned with exquisite erotic carvings representing the full spectrum of human experience.</p>
+        </div>
+      </div>
+
+      <div class="temple-card reveal stagger-2">
+        <div class="temple-img-wrap">
+          <img src="images/brihadeeswarar_temple.png" alt="Brihadeeswarar Temple Thanjavur" loading="lazy"/>
+          <div class="temple-overlay"></div>
+          <div class="temple-badge">Dravidian Style</div>
+        </div>
+        <div class="temple-info">
+          <h3 class="temple-name">Brihadeeswarar Temple</h3>
+          <p class="temple-loc">📍 Thanjavur, Tamil Nadu · 1010 CE</p>
+          <p class="temple-desc">Built by Rajaraja Chola I, this UNESCO World Heritage site features a 66-metre vimana capped by a monolithic capstone weighing 80 tonnes — a feat of Dravidian engineering unsurpassed for centuries.</p>
+        </div>
+      </div>
+
+      <div class="temple-card reveal stagger-3">
+        <div class="temple-img-wrap">
+          <img src="images/konark_sun_temple.png" alt="Konark Sun Temple Odisha" loading="lazy"/>
+          <div class="temple-overlay"></div>
+          <div class="temple-badge">Kalinga Style</div>
+        </div>
+        <div class="temple-info">
+          <h3 class="temple-name">Konark Sun Temple</h3>
+          <p class="temple-loc">📍 Konark, Odisha · c. 1250 CE</p>
+          <p class="temple-desc">Conceived as a colossal chariot of the sun god Surya, its 24 elaborately carved stone wheels serve as sundials. The entire complex tracks solar time with astronomical precision across its massive sandstone body.</p>
+        </div>
+      </div>
+
+      <div class="temple-card reveal stagger-1">
+        <div class="temple-img-wrap">
+          <img src="images/kailasa_temple_ellora.png" alt="Kailasa Temple Ellora" loading="lazy"/>
+          <div class="temple-overlay"></div>
+          <div class="temple-badge">Rock-Cut</div>
+        </div>
+        <div class="temple-info">
+          <h3 class="temple-name">Kailasa Temple, Ellora</h3>
+          <p class="temple-loc">📍 Aurangabad, Maharashtra · c. 756–773 CE</p>
+          <p class="temple-desc">The world's largest monolithic rock-cut structure was carved top-down by Rashtrakuta craftsmen who removed an estimated 200,000 tonnes of rock to reveal the mountain home of Shiva from a single basalt cliff.</p>
+        </div>
+      </div>
+
+      <div class="temple-card reveal stagger-2">
+        <div class="temple-img-wrap">
+          <img src="images/ajanta_caves.png" alt="Ajanta Caves paintings" loading="lazy"/>
+          <div class="temple-overlay"></div>
+          <div class="temple-badge">Rock-Cut Buddhist</div>
+        </div>
+        <div class="temple-info">
+          <h3 class="temple-name">Ajanta Cave Frescoes</h3>
+          <p class="temple-loc">📍 Aurangabad, Maharashtra · 2nd c. BCE – 5th c. CE</p>
+          <p class="temple-desc">Thirty rock-cut Buddhist shrines adorned with the world's finest surviving ancient murals. The elaborate programme of narrative painting and architecture represents an unparalleled fusion of spiritual and artistic mastery.</p>
+        </div>
+      </div>
+
+      <div class="temple-card reveal stagger-3">
+        <div class="temple-img-wrap">
+          <img src="images/virupaksha_temple_hampi.png" alt="Virupaksha Temple Hampi" loading="lazy"/>
+          <div class="temple-overlay"></div>
+          <div class="temple-badge">Vijayanagara Style</div>
+        </div>
+        <div class="temple-info">
+          <h3 class="temple-name">Virupaksha Temple, Hampi</h3>
+          <p class="temple-loc">📍 Hampi, Karnataka · 7th–15th century CE</p>
+          <p class="temple-desc">Part of UNESCO-listed Hampi, this living temple was the royal chapel of the Vijayanagara emperors. Its 50-metre gopuram and painted ceilings narrate the legends of Shiva against a backdrop of boulder-strewn hills.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURAL PRINCIPLES -->
+<section id="principles">
+  <div class="principles-inner">
+    <div class="principles-header reveal">
+      <p class="section-label">Codified Knowledge</p>
+      <h2 class="section-title">Core Architectural <span class="accent">Principles</span></h2>
+      <div class="ornamental-line">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body">
+        Ancient Indian texts define a rigorous system of proportion, orientation, and ritual that governs every element of a sacred building — from site selection to consecration.
+      </p>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-item reveal stagger-1">
+        <div class="principle-num">01</div>
+        <div class="principle-content">
+          <h3>Aayadi Shadavarga</h3>
+          <p>A six-variable mathematical formula — Aaya, Vyaya, Yoni, Vara, Tithi, and Nakshatra — calculates the auspicious proportions for every building based on the owner's birth star and the plot dimensions.</p>
+        </div>
+      </div>
+      <div class="principle-item reveal stagger-2">
+        <div class="principle-num">02</div>
+        <div class="principle-content">
+          <h3>Tala Mana — Proportional System</h3>
+          <p>The <em>tala</em> (palm-length) and <em>angula</em> (finger-breadth) are the base units of the Indian modular system. Column heights, doorway widths, and shikhara profiles all derive from a single root measure — ensuring a living harmony between parts and whole.</p>
+        </div>
+      </div>
+      <div class="principle-item reveal stagger-3">
+        <div class="principle-num">03</div>
+        <div class="principle-content">
+          <h3>Cardinal Orientation</h3>
+          <p>Temples are almost universally oriented east-west to receive the first light of the rising sun into the garbhagriha (womb-chamber). The main deity faces west so worshippers approaching from the east receive the divine gaze with the morning sun behind them.</p>
+        </div>
+      </div>
+      <div class="principle-item reveal stagger-4">
+        <div class="principle-num">04</div>
+        <div class="principle-content">
+          <h3>Garbhagriha — The Womb Chamber</h3>
+          <p>The innermost sanctum is intentionally dark, small, and plain — a cosmic cave mirroring the seed-state of creation. The shikhara or vimana rising above it is not a ceiling but a mountain of light, concentrating solar and cosmic energy into this sacred darkness below.</p>
+        </div>
+      </div>
+      <div class="principle-item reveal stagger-1">
+        <div class="principle-num">05</div>
+        <div class="principle-content">
+          <h3>Pradakshina Patha</h3>
+          <p>Every temple incorporates a circumambulatory path for clockwise ritual circumambulation (<em>pradakshina</em>). These passages — from simple ambulatories to grand processional streets (ratha vidhi) — encode movement itself as a form of devotion and spatial experience.</p>
+        </div>
+      </div>
+      <div class="principle-item reveal stagger-2">
+        <div class="principle-num">06</div>
+        <div class="principle-content">
+          <h3>Panchatantra of Materials</h3>
+          <p>Texts prescribe five sacred material categories: <em>shila</em> (stone), <em>daru</em> (wood), <em>dhatu</em> (metal), <em>lepa</em> (plaster), and <em>chitra</em> (painted surfaces). Each has specific ritual uses; stone is highest for permanent sacred structures as it embodies the eternal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-header reveal">
+      <p class="section-label">Visual Heritage</p>
+      <h2 class="section-title section-title center">Stone <span class="accent">Gallery</span></h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item tall reveal-left">
+        <img src="images/kailasa_temple_ellora.png" alt="Kailasa Temple Ellora rock cut" loading="lazy"/>
+        <div class="gallery-overlay"><span>Kailasa Temple, Ellora</span></div>
+      </div>
+      <div class="g-item reveal stagger-1">
+        <img src="images/konark_sun_temple.png" alt="Konark Sun Temple" loading="lazy"/>
+        <div class="gallery-overlay"><span>Konark Sun Temple</span></div>
+      </div>
+      <div class="g-item reveal stagger-2">
+        <img src="images/virupaksha_temple_hampi.png" alt="Virupaksha Temple Hampi" loading="lazy"/>
+        <div class="gallery-overlay"><span>Virupaksha, Hampi</span></div>
+      </div>
+      <div class="g-item reveal stagger-3">
+        <img src="images/brihadeeswarar_temple.png" alt="Brihadeeswarar Temple" loading="lazy"/>
+        <div class="gallery-overlay"><span>Brihadeeswarar, Thanjavur</span></div>
+      </div>
+      <div class="g-item reveal stagger-4">
+        <img src="images/ajanta_caves.png" alt="Ajanta Cave Paintings" loading="lazy"/>
+        <div class="gallery-overlay"><span>Ajanta Cave Frescoes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURAL STYLES -->
+<section id="styles">
+  <div class="styles-inner">
+    <div class="styles-header reveal">
+      <p class="section-label">Regional Traditions</p>
+      <h2 class="section-title">The Three Great <span class="accent">Styles</span></h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        Indian temple architecture crystallised into three primary regional styles — each a distinct visual vocabulary born from its landscape, dynasty, and deity — yet all sharing the same cosmic grammar of Vastu Shastra.
+      </p>
+    </div>
+    <div class="styles-tabs">
+      <button class="style-tab active" onclick="switchStyle(this,'nagara')">Nagara — North</button>
+      <button class="style-tab" onclick="switchStyle(this,'dravida')">Dravida — South</button>
+      <button class="style-tab" onclick="switchStyle(this,'vesara')">Vesara — Deccan</button>
+      <button class="style-tab" onclick="switchStyle(this,'kalinga')">Kalinga — East</button>
+    </div>
+
+    <div id="style-nagara" class="style-panel active reveal">
+      <div class="style-img-wrap">
+        <img src="images/kandariya_mahadeva_temple.png" alt="Nagara style Kandariya Mahadeva Temple"/>
+      </div>
+      <div class="style-details">
+        <p class="style-region">Northern India · 5th–13th Century CE</p>
+        <h3 class="style-name">Nagara Style</h3>
+        <p class="style-body">The Nagara (city) style flourished across the Indo-Gangetic plains and the Deccan plateau, characterised by its distinctive curved, beehive-shaped tower called the <em>shikhara</em>. Rooted in the Gupta period and reaching its apogee under the Chandela, Paramara, and Solanki dynasties, Nagara temples became sculptural mountains of extraordinary intricacy.</p>
+        <p class="style-body">The hallmark is the <em>latina</em> shikhara — a single curvilinear spire that tapers to a pointed finial (<em>amalaka</em>) topped by a water-pot (<em>kalasha</em>). Advanced Nagara temples feature <em>sekhari</em> variants, where dozens of miniature spires cluster around the main tower, creating a dynamic, mountain-like silhouette.</p>
+        <ul class="style-features">
+          <li><strong>Shikhara:</strong> Curvilinear tower rising continuously from base to tip, symbolising Mount Meru</li>
+          <li><strong>Amalaka:</strong> Ribbed disc finial at the peak, representing the cosmic lotus</li>
+          <li><strong>Antarala:</strong> Vestibule connecting the porch (mandapa) to the inner sanctum</li>
+          <li><strong>Trianga plan:</strong> Base, body, and crown in three proportional registers</li>
+          <li><strong>Key examples:</strong> Khajuraho group, Lingaraja (Bhubaneswar), Sun Temple Modhera, Dilwara Jain temples (Mount Abu)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="style-dravida" class="style-panel reveal">
+      <div class="style-img-wrap">
+        <img src="images/brihadeeswarar_temple.png" alt="Dravidian Brihadeeswarar Temple"/>
+      </div>
+      <div class="style-details">
+        <p class="style-region">South India · 6th–17th Century CE</p>
+        <h3 class="style-name">Dravida Style</h3>
+        <p class="style-body">The Dravida (southern) style is the architectural language of Tamil Nadu, Karnataka, and Andhra Pradesh, developed under the Pallavas, Cholas, and Vijayanagara dynasties. Its most recognisable feature is the <em>vimana</em> — a storied, pyramidal tower above the main shrine — and the colossal <em>gopuram</em> — ornate gateway towers that dwarf the sanctum in later temples.</p>
+        <p class="style-body">Dravidian temples are characterised by their elaborate multi-tiered enclosure walls (<em>prakaras</em>) and the dominance of the gateway architecture. By the Vijayanagara period, gopurams had become the primary architectural statement, covered floor-to-ceiling in stucco figures of deities, demigods, and mythological narratives painted in vivid colours.</p>
+        <ul class="style-features">
+          <li><strong>Vimana:</strong> Pyramid tower over the garbhagriha in successively smaller tiers</li>
+          <li><strong>Gopuram:</strong> Monumental gateway towers, tallest elements of the complex</li>
+          <li><strong>Prakara:</strong> Concentric enclosure walls creating ritual zones of increasing sanctity</li>
+          <li><strong>Mandapa:</strong> Hypostyle hall with ornately carved columns (Thousand-Pillared Halls)</li>
+          <li><strong>Key examples:</strong> Brihadeeswarar (Thanjavur), Meenakshi Amman (Madurai), Ranganathaswamy (Srirangam), Virupaksha (Hampi)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="style-vesara" class="style-panel reveal">
+      <div class="style-img-wrap">
+        <img src="images/hoysaleswara_temple.png" alt="Vesara Hoysala temple sculpture"/>
+      </div>
+      <div class="style-details">
+        <p class="style-region">Deccan India · 11th–14th Century CE</p>
+        <h3 class="style-name">Vesara Style</h3>
+        <p class="style-body">The Vesara (<em>mixed</em>) style emerged in the Deccan as a sophisticated hybrid of Nagara and Dravida traditions, reaching its most exquisite expression in the Hoysala temples of Karnataka (11th–14th centuries CE). Hoysala architects refined the form to an unprecedented level of sculptural density — every surface carved in the soft chloritic schist local to the region.</p>
+        <p class="style-body">What distinguishes Vesara is the star-shaped (<em>stellate</em>) plan — the temple platform and tower are designed on a jagged, asterisk-like footprint that causes each wall face to catch light differently across the day. Combined with horizontal bands of friezes depicting elephants, horses, scrolling foliage, narrative epics, and deities, the effect is one of overwhelming visual richness.</p>
+        <ul class="style-features">
+          <li><strong>Stellate plan:</strong> Star-shaped (16–32 pointed) platform creates dynamic light and shadow</li>
+          <li><strong>Horizontal friezes:</strong> Six or more bands of narrative sculpture encircle the entire plinth</li>
+          <li><strong>Trikuta:</strong> Triple-shrined temple on a shared platform — hallmark of the Hoysala style</li>
+          <li><strong>Lathe-turned columns:</strong> Precision-machined pillars predating industrial techniques</li>
+          <li><strong>Key examples:</strong> Hoysaleswara (Halebidu), Chennakesava (Belur), Kesava (Somanathapura)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="style-kalinga" class="style-panel reveal">
+      <div class="style-img-wrap">
+        <img src="images/konark_sun_temple.png" alt="Kalinga style Konark Sun Temple"/>
+      </div>
+      <div class="style-details">
+        <p class="style-region">Odisha (East India) · 7th–13th Century CE</p>
+        <h3 class="style-name">Kalinga Style</h3>
+        <p class="style-body">The Kalinga style of Odisha represents one of the most distinctive regional traditions — a local variant of Nagara that developed in near-isolation along the eastern coast, producing temples of extraordinary sculptural refinement. Three sub-types form the Kalinga canon: the <em>rekha deul</em> (main shrine tower), <em>pidha deul</em> (dance and assembly halls), and <em>khakhara deul</em> (shrine for goddesses).</p>
+        <p class="style-body">The Lingaraja Temple at Bhubaneswar (11th century) and the Konark Sun Temple (13th century) represent the pinnacle of this tradition. Kalinga temples are remarkable for the mathematical precision of their towers — the <em>rekha deul</em> rises in a perfect curve calculated by the <em>beki</em> rule, and the sculptural programmes include the finest medieval erotic carvings outside Khajuraho.</p>
+        <ul class="style-features">
+          <li><strong>Rekha deul:</strong> Curvilinear tower (related to Nagara shikhara but more vertical)</li>
+          <li><strong>Pidha deul:</strong> Pyramidal hall with horizontal tiers — unique to Kalinga</li>
+          <li><strong>Jagamohana:</strong> Porch hall with a flat or pyramidal roof preceding the main tower</li>
+          <li><strong>Khakhara:</strong> Barrel-vaulted roof form for Shakti shrines</li>
+          <li><strong>Key examples:</strong> Lingaraja (Bhubaneswar), Sun Temple (Konark), Mukteshvara, Rajarani Temple</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SACRED TEXTS -->
+<section id="texts">
+  <div class="texts-inner">
+    <div class="texts-header reveal">
+      <p class="section-label">Written Knowledge</p>
+      <h2 class="section-title" style="color:var(--cream);">The <span class="accent">Sacred Texts</span> of Architecture</h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center" style="color:var(--sand);">
+        Ancient Indian architecture was never improvised — it was governed by a body of Sanskrit treatises that codified every dimension of the builder's art, from cosmic theory to practical construction technique.
+      </p>
+    </div>
+    <div class="texts-grid">
+      <div class="text-card reveal stagger-1">
+        <p class="text-sanskrit">मानसार</p>
+        <p class="text-title">Manasara Shilpa Shastra</p>
+        <p class="text-period">c. 5th–7th Century CE · South India</p>
+        <p class="text-desc">The most comprehensive of all Vastu texts, the Manasara contains 70 chapters covering town planning, palace design, temple construction, iconometry, and fortification. It defines 64 types of buildings and prescribes the Vastu Purusha Mandala in exacting detail — including the ritual consecration of ground before any construction begins. The Manasara's influence extended to Southeast Asia, where it informed the temple traditions of Cambodia and Java.</p>
+      </div>
+      <div class="text-card reveal stagger-2">
+        <p class="text-sanskrit">मयमत</p>
+        <p class="text-title">Mayamata</p>
+        <p class="text-period">c. 10th–11th Century CE · South India</p>
+        <p class="text-desc">Attributed to the mythical architect-demon Maya (also the designer of Lanka in the Ramayana), the Mayamata is a Dravidian architectural treatise of 36 chapters. It is the primary canonical text for South Indian temple construction, providing detailed proportional systems for every element — from the garbhagriha dimensions to the correct number of mouldings on a plinth. The text also covers domestic architecture, garden design, and the making of icons (<em>pratima lakshana</em>).</p>
+      </div>
+      <div class="text-card reveal stagger-3">
+        <p class="text-sanskrit">विश्वकर्म प्रकाश</p>
+        <p class="text-title">Vishvakarma Prakasha</p>
+        <p class="text-period">c. 8th–12th Century CE · North India</p>
+        <p class="text-desc">Attributed to Vishvakarma, the divine architect of the gods, this text covers northern temple construction with particular attention to the Nagara shikhara proportioning system. It specifies the <em>aayadi shadavarga</em> (six-variable formula) for calculating auspicious dimensions keyed to the owner's birth star — an early computational design method that predates modern parametric architecture by a millennium. The text also addresses the installation of icons and ritual purification procedures.</p>
+      </div>
+      <div class="text-card reveal stagger-1">
+        <p class="text-sanskrit">अर्थशास्त्र</p>
+        <p class="text-title">Arthashastra of Kautilya</p>
+        <p class="text-period">c. 3rd Century BCE · Maurya Empire</p>
+        <p class="text-desc">Kautilya's monumental treatise on statecraft contains an entire book (Book II) devoted to city planning, fortification, and palace construction. Written at the height of the Maurya Empire, it describes the ideal capital city as a perfectly planned grid with regulated zones for different professions, sacred quarters near the city center, and precise specifications for city walls, moats, and gate towers. The Arthashastra provides our earliest textual evidence for planned urban design in the Indian subcontinent.</p>
+      </div>
+      <div class="text-card reveal stagger-2">
+        <p class="text-sanskrit">समरांगण सूत्रधार</p>
+        <p class="text-title">Samarangana Sutradhara</p>
+        <p class="text-period">c. 11th Century CE · Paramara Dynasty</p>
+        <p class="text-desc">Composed by King Bhoja of Paramara (r. 1010–1055 CE) — himself a master architect and polymath — this 83-chapter encyclopaedia covers not only temple construction but also the making of mechanical devices, automata, and flying machines. The architectural sections describe the full canon of Nagara temple typology, proportioning systems, and the organisation of the <em>sthapati</em> (architect) and his craftsmen. Its scope makes it one of the most ambitious texts on technology and design from the medieval world.</p>
+      </div>
+      <div class="text-card reveal stagger-3">
+        <p class="text-sanskrit">अपराजिता पृच्छा</p>
+        <p class="text-title">Aparajita Priccha</p>
+        <p class="text-period">c. 11th Century CE · Gujarat</p>
+        <p class="text-desc">A dialogue between the god Vishvakarma and the sage Aparajita, this Gujarati text is distinguished by its highly systematic approach to iconometry — the science of divine proportions used in sculpting images. It provides precise measurements for over 50 deities, specifying facial proportions, posture rules, mudra positions, and the symbolic meanings of each ornament. The Aparajita Priccha represents the fusion of architectural and sculptural tradition at its most codified, reflecting the extraordinary refinement of the western India Solanki school.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCULPTURAL ARTS -->
+<section id="sculpture">
+  <div class="sculpture-inner">
+    <div class="sculpture-header reveal">
+      <p class="section-label">Stone Made Sacred</p>
+      <h2 class="section-title">Sculptural <span class="accent">Traditions</span></h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        Temple sculpture in India was never merely decorative — it was theological, cosmological, and deeply mathematical. Every figure carved on a temple wall was placed according to a precise programme linking spatial position to divine hierarchy.
+      </p>
+    </div>
+    <div class="sculpture-grid">
+      <div class="sculpture-item reveal stagger-1">
+        <span class="sculpture-glyph">🕉</span>
+        <p class="sculpture-name">Murti Lakshana</p>
+        <p class="sculpture-desc">The science of divine iconometry. Every deity's proportions are governed by the <em>tala mana</em> system — images range from 5-tala (dwarfs, attendants) to 10-tala (supreme forms like Shiva Maheshvara). Facial dimensions, limb ratios, and mudra angles are precisely specified in the Agamic texts.</p>
+      </div>
+      <div class="sculpture-item reveal stagger-2">
+        <span class="sculpture-glyph">💃</span>
+        <p class="sculpture-name">Natya Shastra Poses</p>
+        <p class="sculpture-desc">The 108 karanas (movement poses) of Bharata Muni's Natya Shastra are encoded in temple sculpture — particularly in the dancing Shiva (<em>Nataraja</em>) tradition. Chola-period bronzes achieve a fusion of kinetic energy and metaphysical symbolism unparalleled in world art.</p>
+      </div>
+      <div class="sculpture-item reveal stagger-3">
+        <span class="sculpture-glyph">🌸</span>
+        <p class="sculpture-name">Mithuna Sculpture</p>
+        <p class="sculpture-desc">Erotic couples (<em>mithuna</em>) carved at temple entrances and outer walls represent the union of cosmic forces — Shiva and Shakti, purusha and prakriti. Far from profane, they mark the boundary between the mundane outer world and the sacred interior, symbolising the transcendence of duality through devotion.</p>
+      </div>
+      <div class="sculpture-item reveal stagger-4">
+        <span class="sculpture-glyph">🐘</span>
+        <p class="sculpture-name">Gaja Vyala Friezes</p>
+        <p class="sculpture-desc">Horizontal bands of elephants (<em>gaja</em>), horses, lions (<em>vyala</em>), scrolling foliage, and geese (<em>hamsa</em>) encircle temple plinths as protective symbols and cosmic metaphors. Elephants represent the earth; horses the energy of the sun; vyalas guard against demonic intrusion.</p>
+      </div>
+    </div>
+    <div class="sculpture-prose reveal">
+      <div class="sculpture-prose-text">
+        <p>The master sculptor — called a <strong>shilpin</strong> or <strong>taksaka</strong> — was not a craftsman in the modern sense but a ritual specialist who underwent a process of purification and meditation before beginning work on a divine image. The Agama texts specify that the artist must visualise the deity in deep meditation (<em>dhyana</em>), achieve a mental image of perfect clarity, and then translate that vision into stone — the sculpture being not a representation of the god but a vehicle for the deity's actual presence.</p>
+        <br/>
+        <p>This tradition produced figures of extraordinary psychological presence — the <em>Nataraja</em> bronzes of the Chola period (9th–13th centuries CE) are considered among the greatest sculptures in human history. The dance of Shiva encodes a complete cosmology: the drum in the upper right hand beats the rhythm of creation; the fire in the upper left hand destroys; the lower right hand gestures <em>abhaya</em> (fear not); the lower left points to the lifted foot of liberation; and the trampled dwarf beneath represents human ignorance overcome.</p>
+      </div>
+      <div class="sculpture-prose-text">
+        <p>The Chola bronzes were cast using the lost-wax (<em>cire perdue</em>) method — a wax model was shaped with all surface details, invested in clay, heated to melt out the wax, then filled with molten bronze and cooled. The resulting surface was chased and polished to a mirror finish. These processional images were mounted on palanquins and carried through the streets during festival processions, allowing devotees who could not enter the inner sanctum to receive the deity's gaze (<em>darshan</em>) directly.</p>
+        <br/>
+        <p>Cave sculpture reached its apex at Elephanta Island (6th century CE), where the colossal three-faced <strong>Sadashiva Maheshmurti</strong> — measuring over five metres in height — presents Shiva as creator (Brahma face), preserver (Vishnu face), and destroyer (Bhairava face) simultaneously. The triple-headed composition is considered one of the finest examples of sculptural theology in any tradition — a stone form that contains a complete metaphysical argument.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GREAT BUILDERS -->
+<section id="builders">
+  <div class="builders-inner">
+    <div class="builders-header reveal">
+      <p class="section-label">Royal Patrons of Stone</p>
+      <h2 class="section-title">The <span class="accent">Great Builders</span> of India</h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        Behind every great temple was a royal patron who channelled the resources of an empire into an act of permanent devotion. These builders were not merely commissioners but co-creators — many were themselves architects, astronomers, and theologians.
+      </p>
+    </div>
+    <div class="builders-grid">
+      <div class="builder-card reveal stagger-1">
+        <p class="builder-dynasty">Chola Dynasty · Tamil Nadu</p>
+        <h3 class="builder-name">Rajaraja Chola I</h3>
+        <p class="builder-period">r. 985–1014 CE</p>
+        <p class="builder-desc">The greatest patron of Dravidian architecture, Rajaraja Chola I transformed Tamil Nadu's sacred landscape in a single reign. His Brihadeeswarar Temple at Thanjavur was consecrated in 1010 CE and remained the tallest structure in India for two centuries. An astronomer-king, he aligned the temple so that on his birthday the shadow of the vimana never fell on the ground at noon — a feat of astronomical engineering embedded in architecture.</p>
+        <p class="builder-monument">Brihadeeswarar Temple, Thanjavur · Gangaikonda Cholapuram</p>
+      </div>
+      <div class="builder-card reveal stagger-2">
+        <p class="builder-dynasty">Chandela Dynasty · Madhya Pradesh</p>
+        <h3 class="builder-name">Dhanga &amp; Vidyadhara</h3>
+        <p class="builder-period">r. 950–1035 CE</p>
+        <p class="builder-desc">The two greatest Chandela rulers who built the core of the Khajuraho group during a century of concentrated architectural patronage. Under their rule, 85 temples were constructed at a single site — of which 25 survive. The Chandela architects developed the clustered shikhara system (<em>sekhari</em>) to its absolute zenith, creating temples in which main and subsidiary towers interlock in a composition of startling geometric complexity and sensual energy.</p>
+        <p class="builder-monument">Kandariya Mahadeva, Lakshmana Temple, Devi Jagadamba — Khajuraho</p>
+      </div>
+      <div class="builder-card reveal stagger-3">
+        <p class="builder-dynasty">Rashtrakuta Dynasty · Maharashtra</p>
+        <h3 class="builder-name">Krishna I</h3>
+        <p class="builder-period">r. 756–773 CE</p>
+        <p class="builder-desc">The Rashtrakuta king who initiated — possibly in a single generation — the most audacious architectural project in human history: the Kailasa Temple at Ellora. By carving an entire temple complex from a single basalt cliff face, top downward, removing an estimated 200,000 tonnes of rock, his craftsmen created a feat that modern engineers struggle to replicate with contemporary machinery. The resulting structure, two storeys tall and the size of the Parthenon, remains a testament to an impossible ambition realised.</p>
+        <p class="builder-monument">Kailasa Temple (Cave 16) · Ellora, Maharashtra</p>
+      </div>
+      <div class="builder-card reveal stagger-1">
+        <p class="builder-dynasty">Solanki Dynasty · Gujarat</p>
+        <h3 class="builder-name">Bhima I &amp; Kumarapala</h3>
+        <p class="builder-period">r. 1022–1072 · 1143–1172 CE</p>
+        <p class="builder-desc">The Solanki (Chaulukya) rulers of Gujarat created the most refined marble temple tradition in the world. Under Bhima I, the Modhera Sun Temple (1026 CE) was constructed as a solar observatory-temple of extraordinary precision. Under Kumarapala, the Jain Dilwara temples at Mount Abu achieved a standard of carved marble so fine that individual threads of marble are transparent — the stone reduced to the threshold of perception.</p>
+        <p class="builder-monument">Modhera Sun Temple · Dilwara Jain Temples, Mount Abu</p>
+      </div>
+      <div class="builder-card reveal stagger-2">
+        <p class="builder-dynasty">Vijayanagara Empire · Karnataka</p>
+        <h3 class="builder-name">Krishnadevaraya</h3>
+        <p class="builder-period">r. 1509–1529 CE</p>
+        <p class="builder-desc">The greatest emperor of the Vijayanagara dynasty, Krishnadevaraya was simultaneously a poet, musician, military genius, and architectural patron who presided over the golden age of South Indian temple building. His reign saw the construction of massive <em>kalyana mandapas</em> (marriage halls), colossal <em>rayagopurams</em> (royal gateway towers), and the completion of the Vittala Temple complex at Hampi — a site containing the famous stone chariot and musical pillars that produce different pitches when struck.</p>
+        <p class="builder-monument">Vittala Temple, Hazara Rama Temple · Hampi, Karnataka</p>
+      </div>
+      <div class="builder-card reveal stagger-3">
+        <p class="builder-dynasty">Paramara Dynasty · Madhya Pradesh</p>
+        <h3 class="builder-name">King Bhoja</h3>
+        <p class="builder-period">r. 1000–1055 CE</p>
+        <p class="builder-desc">King Bhoja of Dhar was perhaps the most intellectually extraordinary ruler in Indian history — simultaneously king, general, philosopher, astronomer, poet, and architect. He founded the city of Bhojpur, constructed the largest Shiva linga in existence (the Bhojpur Temple, with a 7.5-metre linga still standing), and authored the <em>Samarangana Sutradhara</em> — the most comprehensive architectural encyclopaedia of the medieval world. His court at Dhara was a centre of learning that attracted scholars from across the subcontinent.</p>
+        <p class="builder-monument">Bhojpur Shiva Temple · Samarangana Sutradhara (architectural treatise)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="timeline-inner">
+    <div class="timeline-header reveal">
+      <p class="section-label">Through the Ages</p>
+      <h2 class="section-title">A <span class="accent">Timeline</span> of Architecture</h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        Three thousand years of unbroken architectural evolution — from the first carved rock shelters to the jewelled temples of the medieval golden age.
+      </p>
+    </div>
+    <div class="timeline-track">
+
+      <div class="tl-item reveal">
+        <div class="tl-left">
+          <p class="tl-era">c. 2600–1900 BCE</p>
+          <p class="tl-name">Indus Valley Civilisation</p>
+          <p class="tl-desc">The Harappan cities of Mohenjo-daro and Harappa show the world's earliest planned urban grids — standardised brick dimensions, covered drainage, separate industrial and residential zones, and the Great Bath of Mohenjo-daro (the first large-scale public water structure). The proportional system of Harappan bricks (1:2:4 ratio) persists in Indian construction for millennia.</p>
+        </div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-right empty"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-left empty"></div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-right">
+          <p class="tl-era">c. 3rd Century BCE</p>
+          <p class="tl-name">Maurya Empire — Ashoka's Pillars</p>
+          <p class="tl-desc">Emperor Ashoka (r. 268–232 BCE) erected monolithic polished sandstone pillars across his empire — among the finest stone-working achievements of the ancient world. The Sarnath Lion Capital (c. 250 BCE), now India's national symbol, represents a mastery of figural sculpture and lapidary finish not surpassed for centuries. Ashoka also commissioned the first rock-cut caves (Barabar Caves) for ascetic orders — initiating the rock-cut architectural tradition.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-left">
+          <p class="tl-era">2nd Century BCE – 3rd Century CE</p>
+          <p class="tl-name">Buddhist Stupa Architecture</p>
+          <p class="tl-desc">The <em>stupa</em> — a hemispherical mound enclosing relics of the Buddha — became the defining Buddhist monument. At Sanchi, the Great Stupa (c. 3rd century BCE – 1st century CE) is surrounded by carved stone gateways (<em>toranas</em>) depicting the Buddha's life in continuous narrative relief. The toranas at Sanchi represent the first flowering of Indian narrative sculpture and gateway architecture — forms that persist into the medieval temple tradition.</p>
+        </div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-right empty"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-left empty"></div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-right">
+          <p class="tl-era">c. 2nd Century BCE – 5th Century CE</p>
+          <p class="tl-name">Rock-Cut Cave Traditions</p>
+          <p class="tl-desc">From the Barabar Caves under Ashoka to the Buddhist monasteries at Ajanta and Karla, India developed an extraordinary tradition of carving complete architectural spaces from living rock. Ajanta's 30 caves (2nd century BCE – 5th century CE) represent the most extensive rock-cut monastery complex in the world, combining carved chaitya halls with painted murals of surpassing beauty — the Buddhist equivalent of the Sistine Chapel.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-left">
+          <p class="tl-era">4th – 6th Century CE</p>
+          <p class="tl-name">Gupta Period — The Golden Age</p>
+          <p class="tl-desc">The Gupta dynasty established what is often called the classical age of Indian art and architecture. The first freestanding Hindu temples appear — initially small, flat-roofed structures with a single inner sanctum (Sanchi Temple 17, Deogarh Dashavatara Temple). Gupta sculptors created the canonical forms of Hindu, Buddhist, and Jain iconography that would persist for a millennium. The period also saw the first formulation of the Vastu Shastra texts.</p>
+        </div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-right empty"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-left empty"></div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-right">
+          <p class="tl-era">7th – 9th Century CE</p>
+          <p class="tl-name">Pallava &amp; Chalukya — Twin Traditions</p>
+          <p class="tl-desc">The Pallavas of Kanchipuram and Chalukyas of Badami developed the two foundational experiments of south and Deccan temple architecture. The Shore Temple at Mahabalipuram (c. 700 CE) is the earliest surviving stone Dravidian temple. The Chalukyas at Pattadakal experimented with both Nagara and Dravida forms simultaneously in a single site — an architectural laboratory producing the synthesis that would become the Vesara style.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-left">
+          <p class="tl-era">9th – 13th Century CE</p>
+          <p class="tl-name">The Medieval Golden Age</p>
+          <p class="tl-desc">The great medieval dynasties — Chola, Chandela, Paramara, Solanki, Rashtrakuta, Hoysala — simultaneously pushed temple architecture to its absolute limits. This period saw the Kailasa Temple (Ellora, c. 760 CE), Brihadeeswarar (Thanjavur, 1010 CE), Kandariya Mahadeva (Khajuraho, c. 1050 CE), and Konark Sun Temple (c. 1250 CE) — the four greatest temples in India by any measure, all created within five centuries.</p>
+        </div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-right empty"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-left empty"></div>
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-right">
+          <p class="tl-era">14th – 17th Century CE</p>
+          <p class="tl-name">Vijayanagara — The Final Flowering</p>
+          <p class="tl-desc">While the Delhi Sultanate and Mughal Empire transformed northern India's architectural landscape, the Vijayanagara Empire became the last great patron of classical Hindu architecture in the south. Hampi, the Vijayanagara capital, grew into one of the largest cities on earth — a landscape of more than 1,600 monuments. The empire channelled the resources of a continent into temple complexes of unprecedented scale, including Srirangam — the world's largest functioning Hindu temple, enclosing 156 acres within seven concentric walls.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STEPWELLS & SECULAR ARCHITECTURE -->
+<section id="secular">
+  <div class="secular-inner">
+    <div class="secular-header reveal">
+      <p class="section-label">Beyond the Temple</p>
+      <h2 class="section-title">Stepwells, Forts &amp; <span class="accent">Palaces</span></h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        Ancient Indian genius extended far beyond temple construction. Stepwells, fortresses, urban palaces, and civic infrastructure reveal an architectural tradition of extraordinary breadth — where every structure, sacred or secular, was designed according to the same cosmological principles.
+      </p>
+    </div>
+
+    <div class="secular-showcase">
+      <div class="showcase-item reveal-left">
+        <img src="images/adalaj_stepwell.png" alt="Adalaj Stepwell Gujarat" loading="lazy"/>
+        <div class="showcase-overlay">
+          <p class="showcase-title">Adalaj Vav</p>
+          <p class="showcase-sub">Gujarat · 1499 CE · Five-storey Solanki stepwell</p>
+        </div>
+      </div>
+      <div class="showcase-item reveal-right">
+        <img src="images/chand_baori_stepwell.png" alt="Chand Baori Stepwell Rajasthan" loading="lazy"/>
+        <div class="showcase-overlay">
+          <p class="showcase-title">Chand Baori</p>
+          <p class="showcase-sub">Abhaneri, Rajasthan · c. 800–900 CE · 3,500 steps, 13 storeys deep</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="secular-types">
+      <div class="secular-type reveal stagger-1">
+        <span class="secular-type-icon">🪜</span>
+        <p class="secular-type-name">Vav — Stepwells</p>
+        <p class="secular-type-desc">The Indian stepwell (<em>vav</em> in Gujarati, <em>baoli</em> in Hindi) is one of the most extraordinary inventions in architectural history — a vertical architecture descending into the earth to reach the water table. The Chand Baori at Abhaneri (c. 800 CE) descends 13 storeys and 30 metres with 3,500 precisely cut steps arranged in a perfect geometric pattern. Stepwells were also social spaces — the cooler temperatures at depth made them gathering places, and the finest examples, like Rani Ki Vav at Patan (11th century CE, UNESCO World Heritage), are covered in thousands of sculptures narrating the ten avatars of Vishnu.</p>
+      </div>
+      <div class="secular-type reveal stagger-2">
+        <span class="secular-type-icon">🏰</span>
+        <p class="secular-type-name">Durg — Fortifications</p>
+        <p class="secular-type-desc">The <em>Arthashastra</em> of Kautilya describes six types of fort — water forts, mountain forts, desert forts, forest forts, and earth forts — each suited to different strategic conditions. Rajput hill forts represent the culmination of this tradition. Mehrangarh (Jodhpur, c. 1459 CE) rises 122 metres above the plain on a sheer sandstone cliff, its walls up to 36 metres thick. Chittorgarh, the largest fort complex in India at 700 acres, contains seven great gates, hundreds of temples, palaces, and water reservoirs — a complete city on a hilltop. All six UNESCO-listed Rajput hill forts are masterclasses in integrating military engineering with aesthetic refinement.</p>
+      </div>
+      <div class="secular-type reveal stagger-3">
+        <span class="secular-type-icon">👑</span>
+        <p class="secular-type-name">Prasada — Palaces</p>
+        <p class="secular-type-desc">Royal palaces (<em>prasada</em>) were designed according to the same Vastu Shastra principles as temples, with the king's private chambers at the cosmic centre (<em>brahmasthana</em>). The Manasara devotes entire chapters to palace typology — from modest royal residences to the seven-storey <em>sapta bhumi prasada</em>. The surviving ruins of Vijayanagara's royal centre at Hampi show an extraordinary range of palatial architecture: the Lotus Mahal (a two-storey pavilion combining Hindu and Islamic arches), the Elephant Stables (eleven domed chambers), and the Underground Chamber with its intricate stone-carved friezes of horses, camels, and festive scenes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECOND QUOTE -->
+<div class="quote-section">
+  <p class="quote-text reveal">
+    "The temple is not a place where God lives. It is a place where man, through precise spatial experience, is elevated to the divine."
+  </p>
+  <p class="quote-source reveal">— Stella Kramrisch, <em>The Hindu Temple</em>, 1946</p>
+</div>
+
+<!-- SACRED GEOMETRY & NUMBERS -->
+<section id="geometry">
+  <div class="geometry-inner">
+    <div class="geometry-header reveal">
+      <p class="section-label">Mathematics of the Divine</p>
+      <h2 class="section-title">Sacred <span class="accent">Geometry</span> &amp; Numbers</h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        Ancient Indian architecture is fundamentally mathematical. Every proportion, every count of steps, every number of pillar bays encodes a cosmological statement. Numbers were not merely practical — they were theological arguments expressed in stone.
+      </p>
+    </div>
+
+    <div class="geometry-grid">
+      <div class="geom-card reveal stagger-1">
+        <p class="geom-number">8</p>
+        <p class="geom-name">Ashtadikpalas</p>
+        <p class="geom-desc">Eight directional guardians govern the cardinal and intercardinal compass points. Every Vastu grid is oriented to these eight lords — Indra (East), Agni (SE), Yama (South), Nirrti (SW), Varuna (West), Vayu (NW), Kubera (North), Ishana (NE). Eight is the cosmic number of spatial completeness.</p>
+      </div>
+      <div class="geom-card reveal stagger-2">
+        <p class="geom-number">32</p>
+        <p class="geom-name">Pada Grid</p>
+        <p class="geom-desc">The simplest Vastu Mandala divides a square into 32 padas (cells) — the <em>ashtapada</em> of 8×4. Advanced grids use 64 (8×8) or 81 (9×9) padas. The 81-pada grid (<em>paramasayika mandala</em>) is the most complete, allocating specific padas to 45 different deities governing every aspect of the built environment.</p>
+      </div>
+      <div class="geom-card reveal stagger-3">
+        <p class="geom-number">108</p>
+        <p class="geom-name">Cosmic Constant</p>
+        <p class="geom-desc">108 is among the most sacred numbers in Indian cosmology: the distance between Earth and Sun is approximately 108 solar diameters; Earth-Moon distance is approximately 108 lunar diameters. Temples have 108 karanas (dance poses) carved on outer walls; there are 108 Upanishads; 108 names for major deities. This is not coincidence — it is cosmic correspondence encoded in architecture.</p>
+      </div>
+      <div class="geom-card reveal stagger-1">
+        <p class="geom-number">√2</p>
+        <p class="geom-name">Vishnu's Diagonal</p>
+        <p class="geom-desc">The diagonal of a unit square — √2 — is called the <em>dvikarani</em> (square root of two) in Vedic geometry and the Sulbasutras (c. 800 BCE). Indian rope-stretchers (<em>sulbakaras</em>) knew this ratio centuries before Pythagoras. It governs the proportional relationship between a temple's base width and the height of its tower in many Nagara buildings.</p>
+      </div>
+      <div class="geom-card reveal stagger-2">
+        <p class="geom-number">64</p>
+        <p class="geom-name">Padavinyas Grid</p>
+        <p class="geom-desc">The 64-cell (8×8) Vastu Mandala is called the <em>manduka</em> or <em>bhekapada</em> grid and is the standard planning tool for most temples. Its 64 squares are assigned to 45 deities, with the central 4×4 zone (16 squares) reserved for Brahma. This inner sanctum zone always corresponds to the location of the garbhagriha above.</p>
+      </div>
+      <div class="geom-card reveal stagger-3">
+        <p class="geom-number">5</p>
+        <p class="geom-name">Panchabhuta</p>
+        <p class="geom-desc">The five elements — <em>prithvi</em> (earth), <em>jal</em> (water), <em>agni</em> (fire), <em>vayu</em> (air), <em>akasha</em> (space/ether) — are the building blocks of the cosmos and the design. The Panchabhuta Lingam temples of Tamil Nadu each house a Shiva linga embodying one element: Ekambareswarar (earth), Jambukeswarar (water), Arunachaleswarar (fire), Kalahasti (air), Chidambaram (space).</p>
+      </div>
+    </div>
+
+    <div class="geometry-prose reveal">
+      <div class="geometry-prose-block">
+        <h3>The Sulbasutras — Geometry Before Euclid</h3>
+        <p>The <em>Sulbasutras</em> (c. 800–200 BCE) are the oldest surviving mathematical texts in the world that address geometry for a practical purpose — the precise construction of fire altars (<em>yajnavedi</em>) for Vedic rituals. They contain clear statements of the Pythagorean theorem, methods for constructing a square equal in area to a given circle (squaring the circle), and techniques for geometric transformations that would not appear in Greek mathematics for centuries.</p>
+        <br/>
+        <p>The Baudhayana Sulbasutra (c. 800 BCE) states: <em>"The rope stretched across the diagonal of a rectangle produces an area which the vertical and horizontal sides make together"</em> — a general statement of the theorem attributed to Pythagoras (c. 570–495 BCE). This geometry was not abstract — it was the foundation of temple planning, which required the same precision of construction that the fire altar tradition demanded.</p>
+      </div>
+      <div class="geometry-prose-block">
+        <h3>Tala Mana — The Modular Proportional System</h3>
+        <p>The <em>tala mana</em> system governs the proportions of both images and buildings using the human body as the base module. The <em>tala</em> (palm-length, approximately 12 <em>angulas</em> of finger-breadth) is the fundamental unit. From this single measure, an entire building is derived: column heights are expressed as multiples of tala, doorway widths as fractions, shikhara height as a ratio of the base plan.</p>
+        <br/>
+        <p>This is not a fixed ruler but a relational system — changing the base module changes the entire building proportionally, allowing temples to be scaled from small shrines to 60-metre towers while maintaining perfect internal coherence. Modern architects call this approach "modular coordination." Indian builders were using it 2,000 years ago — and their results, in the fractal self-similarity of the Kandariya Mahadeva or the Brihadeeswarar, still challenge contemporary understanding of proportion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVING LEGACY -->
+<section id="legacy">
+  <div class="legacy-inner">
+    <div class="legacy-header reveal">
+      <p class="section-label">Then &amp; Now</p>
+      <h2 class="section-title">A <span class="accent">Living Legacy</span></h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        Ancient Indian architectural principles did not die with the medieval dynasties. They spread across Asia, shaped the modern conservation movement, and continue to influence architects, urbanists, and spiritual communities worldwide.
+      </p>
+    </div>
+
+    <div class="legacy-split">
+      <div class="legacy-text reveal-left">
+        <h3>UNESCO World Heritage &amp; Conservation</h3>
+        <p>India's contribution to world architectural heritage is unmatched in scale. The country holds 42 UNESCO World Heritage Sites (as of 2024), including the Ajanta and Ellora Caves, the Khajuraho group, the monuments at Mahabalipuram, Hampi, Pattadakal, and Konark — each representing a living document of civilisation. The Archaeological Survey of India (ASI), founded in 1861 under Alexander Cunningham, manages over 3,600 protected monuments — the largest protected estate of ancient architecture anywhere on earth.</p>
+        <p>Conservation of these sites presents unique challenges: the Brihadeeswarar's 80-tonne capstone was placed without mortar and depends on counter-lever mass; the Konark Sun Temple's main tower collapsed in the 18th century and was sealed with sand in the 1900s to prevent further deterioration; the Ajanta murals, painted with mineral pigments and organic binders, are extraordinarily fragile. Modern conservators work with traditional materials and Agamic craftsmen — a continuity of knowledge spanning 2,000 years.</p>
+        <h3>The Sthapati Tradition Today</h3>
+        <p>The living tradition of the <em>Sthapati</em> — the hereditary architect-priest trained in the Vastu Shastras — continues in south India, particularly in Tamil Nadu. The Vishwakarma community of master craftsmen (<em>Vishwabrahmin</em>) still builds and consecrates temples according to the Agamic canon, using the same proportional systems, the same ritual procedures, and often the same tools as their medieval predecessors. The V. Ganapati Sthapati (1927–2011) was the last great master of this tradition, designing over 100 temples in India and abroad and establishing the Vaastu Vedic Trust to preserve the knowledge base.</p>
+      </div>
+      <div class="legacy-image reveal-right">
+        <img src="images/kailasa_temple_ellora.png" alt="Kailasa Temple Ellora Living Legacy" loading="lazy"/>
+        <div class="legacy-image-caption">Kailasa Temple — Still Inspiring the World</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="ornamental-line center" style="margin-bottom:40px;">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-label" style="text-align:center;margin-bottom:20px;">Global Influence</p>
+      <h3 class="section-title center" style="margin-bottom:40px;">India's <span class="accent">Architectural Diaspora</span></h3>
+    </div>
+    <div class="legacy-influences">
+      <div class="influence-card reveal stagger-1">
+        <span class="influence-flag">🇰🇭</span>
+        <p class="influence-country">Cambodia</p>
+        <p class="influence-desc">Angkor Wat (12th century CE), the world's largest religious monument, is a Khmer adaptation of the Hindu cosmological temple — a stone map of Mount Meru with five towers representing the peaks of the cosmic mountain, surrounded by a moat representing the cosmic ocean. Built under Suryavarman II, it follows Vastu Mandala principles imported directly from the Manasara Shastra.</p>
+      </div>
+      <div class="influence-card reveal stagger-2">
+        <span class="influence-flag">🇮🇩</span>
+        <p class="influence-country">Indonesia</p>
+        <p class="influence-desc">Borobudur (Java, 9th century CE) is the world's largest Buddhist monument — a nine-level stepped pyramid representing the Buddhist cosmological mountain, built on a square Mandala plan of extraordinary precision. Prambanan temple complex (9th century CE) transplants the full Dravidian tower vocabulary to central Java, with 240 temples on a Vastu-grid plan.</p>
+      </div>
+      <div class="influence-card reveal stagger-3">
+        <span class="influence-flag">🇲🇲</span>
+        <p class="influence-country">Myanmar &amp; Thailand</p>
+        <p class="influence-desc">The pagoda traditions of Myanmar, Thailand, Laos, and Cambodia trace directly to the Indian stupa form. The Shwedagon Pagoda in Yangon (c. 6th century BCE, rebuilt repeatedly) and Wat Phra Kaew in Bangkok represent the full transformation of the Indian stupa-and-shikhara tradition into Southeast Asian forms, retaining the cosmological meaning while developing distinctive regional aesthetics.</p>
+      </div>
+      <div class="influence-card reveal stagger-4">
+        <span class="influence-flag">🌍</span>
+        <p class="influence-country">Modern Architecture</p>
+        <p class="influence-desc">Le Corbusier's Capitol Complex at Chandigarh (1953) was deeply informed by his study of Mughal and Hindu architecture. Louis Kahn's Indian Institute of Management Ahmedabad (1962–74) directly references the geometric order and light-modulating thickness of medieval Indian architecture. Today, architects like BV Doshi and Charles Correa forged careers from synthesising the Vastu tradition with modernism.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY OF TERMS -->
+<section id="glossary">
+  <div class="glossary-inner">
+    <div class="glossary-header reveal">
+      <p class="section-label">Reference</p>
+      <h2 class="section-title">Glossary of <span class="accent">Architectural Terms</span></h2>
+      <div class="ornamental-line center">
+        <hr/><div class="diamond"></div><hr/>
+      </div>
+      <p class="section-body center">
+        A guide to the Sanskrit and regional-language terms used across the ancient Indian architectural tradition.
+      </p>
+    </div>
+    <div class="glossary-search-wrap">
+      <span class="glossary-search-icon">🔍</span>
+      <input class="glossary-search" type="text" placeholder="Search terms…" oninput="filterGlossary(this.value)" />
+    </div>
+    <div class="glossary-grid" id="glossaryGrid">
+
+      <div class="glossary-item reveal stagger-1" data-term="amalaka">
+        <div class="glossary-term"><span class="term-word">Amalaka</span><span class="term-sanskrit">आमलक</span></div>
+        <p class="term-def">The ribbed, cushion-shaped disc stone placed at the crown of a Nagara shikhara, just below the kalasha finial. It represents the cosmic lotus and is usually made of a single piece of stone. In some interpretations the amalaka symbolises the sun — the shikhara below it being the cosmic mountain, and the disc the solar disk resting on its summit.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-2" data-term="antarala">
+        <div class="glossary-term"><span class="term-word">Antarala</span><span class="term-sanskrit">अन्तराल</span></div>
+        <p class="term-def">The vestibule or short connecting passage between the porch (mandapa) and the inner sanctum (garbhagriha) in a Hindu temple. The antarala creates a transitional spatial experience — a threshold of compression and darkness before the devotee enters the sacred womb-chamber. Its name literally means "intermediate space."</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-1" data-term="brahmasthana">
+        <div class="glossary-term"><span class="term-word">Brahmasthana</span><span class="term-sanskrit">ब्रह्मस्थान</span></div>
+        <p class="term-def">The central zone of the Vastu Purusha Mandala, sacred to Brahma the Creator. In temple planning this zone corresponds to the location of the garbhagriha (inner sanctum) and must always be the energetic centre of the building. In domestic Vastu, the Brahmasthana should be kept open as a courtyard or light-well. The principle generated the inner courtyard tradition in Indian architecture across both sacred and secular buildings.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-2" data-term="garbhagriha">
+        <div class="glossary-term"><span class="term-word">Garbhagriha</span><span class="term-sanskrit">गर्भगृह</span></div>
+        <p class="term-def">Literally "womb-house" — the innermost, darkest, most sacred chamber of a Hindu temple where the primary deity's image or linga is installed. The garbhagriha is deliberately small, windowless, and plain — a cosmic cave representing the seed-state of creation before manifestation. Its ceiling corresponds exactly to the base of the shikhara or vimana above it, connecting the underground roots of the sacred mountain to its heavenly peak.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-1" data-term="gopuram">
+        <div class="glossary-term"><span class="term-word">Gopuram</span><span class="term-sanskrit">गोपुरम्</span></div>
+        <p class="term-def">The monumental gateway tower characteristic of South Indian Dravidian temples. Gopurams are typically rectangular in plan with a barrel-vaulted profile covered in tiers of stucco sculptures painted in vivid colours. In later medieval temples the gopurams frequently dwarf the central shrine in height — the Sri Ranganathaswamy temple at Srirangam has 21 gopurams, the tallest measuring 73 metres. The function inverted: the original primary structure (the vimana) became secondary to the gateway approach experience.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-2" data-term="kalasha">
+        <div class="glossary-term"><span class="term-word">Kalasha</span><span class="term-sanskrit">कलश</span></div>
+        <p class="term-def">The water-pot finial at the very apex of a temple tower — the topmost element above the amalaka in Nagara temples, or above the final tier in Dravida vimanas. The kalasha is ritually filled with water, coins, precious stones, and grains during the consecration ceremony (<em>kumbhabhishekam</em>) and represents the vessel of divine nectar (<em>amrita</em>). Its installation marks the spiritual "completion" of the building as a living divine presence.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-1" data-term="mandapa">
+        <div class="glossary-term"><span class="term-word">Mandapa</span><span class="term-sanskrit">मण्डप</span></div>
+        <p class="term-def">A columned hall or porch attached to a temple, used for congregational rituals, music, dance, and ceremonial processions. Large temples may have multiple mandapas — an entrance porch (<em>mukhamandapa</em>), a congregational hall (<em>mahamandapa</em>), and a dance hall (<em>nrityamandapa</em>). The "Thousand-Pillared Halls" of south Indian temples (Madurai, Rameshwaram) are mahamandapas of extraordinary scale, their forest of carved columns creating a labyrinthine sacred landscape.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-2" data-term="shikhara">
+        <div class="glossary-term"><span class="term-word">Shikhara</span><span class="term-sanskrit">शिखर</span></div>
+        <p class="term-def">The tower rising over the garbhagriha in North Indian (Nagara) temples. The word means "mountain peak" — the shikhara is the cosmic Mount Meru, the axis connecting earth and heaven. In the <em>latina</em> shikhara, the tower rises in a smooth curve from base to apex. In the more complex <em>sekhari</em> form, dozens of miniature replica shikharas cluster around the main tower, creating a mountain-and-foothills composition. The Kandariya Mahadeva's shikhara, with 84 subsidiary towers, is the supreme example of the sekhari type.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-1" data-term="sthapati">
+        <div class="glossary-term"><span class="term-word">Sthapati</span><span class="term-sanskrit">स्थपति</span></div>
+        <p class="term-def">The master architect-priest responsible for the complete conception, design, and ritual oversight of a temple. The sthapati must be proficient in mathematics, astronomy, iconometry, ritual procedures, and aesthetics — a combination that made the role one of the most demanding in ancient society. The sthapati led a team of three specialist craftsmen: the <em>sutragrahin</em> (draughtsman/surveyor), the <em>vardhaki</em> (builder/engineer), and the <em>taksaka</em> (sculptor/carver). The tradition of the hereditary sthapati family continues in Tamil Nadu today.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-2" data-term="vimana">
+        <div class="glossary-term"><span class="term-word">Vimana</span><span class="term-sanskrit">विमान</span></div>
+        <p class="term-def">In South Indian (Dravida) architecture, the pyramidal tower rising directly over the garbhagriha in successively reducing tiers. Unlike the Nagara shikhara (which curves), the Dravida vimana is a true step pyramid. The tiers are called <em>talas</em> (storeys) and their number (from one to seven or more) indicates the cosmic rank of the deity housed below. The Brihadeeswarar's vimana at 16 talas is the highest in the Dravidian tradition. In the Nagara tradition, "vimana" sometimes refers to the complete temple tower assembly.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-1" data-term="vastu purusha">
+        <div class="glossary-term"><span class="term-word">Vastu Purusha</span><span class="term-sanskrit">वास्तु पुरुष</span></div>
+        <p class="term-def">The cosmic being whose prone body, face downward with head to the northeast, is pinned to the earth by 45 deities in the foundation myth of Vastu Shastra. Every building plot conceptually contains the Vastu Purusha — the building is planned so that its design respects his body: his head (NE) is the zone of water and worship; his feet (SW) are the zone of stability and storage; his heart (center) is the Brahmasthana. The Mandala translates this mythological body into a precise planning grid.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-2" data-term="pradakshina">
+        <div class="glossary-term"><span class="term-word">Pradakshina</span><span class="term-sanskrit">प्रदक्षिण</span></div>
+        <p class="term-def">Ritual clockwise circumambulation of the deity or the temple — keeping the sacred object to one's right (<em>dakshina</em>). The pradakshina path (<em>pradakshinapatha</em>) is a fundamental spatial element in temple planning — typically a covered ambulatory passage surrounding the garbhagriha. The act of circumambulation transforms movement itself into prayer, the worshipper enacting the path of the sun around the cosmic mountain. In large complexes like Brihadeeswarar, the pradakshina path is a full colonnade wide enough for festival processions.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-1" data-term="dvara">
+        <div class="glossary-term"><span class="term-word">Dvarapala</span><span class="term-sanskrit">द्वारपाल</span></div>
+        <p class="term-def">Guardian figures (<em>dvarapalas</em>) flanking the entrance doorway of a temple. Typically depicted as fierce, armed warriors (often Shiva's attendants or Vishnu's gatekeepers Jaya and Vijaya), dvarapalas mark the threshold between the profane exterior and the sacred interior. Their intimidating appearance is protective — they ward off negative energies and test the devotee's resolve before entry. The dvarapala sculptural tradition is extraordinarily consistent across a thousand years and across all regional styles, demonstrating the canonical nature of the temple planning tradition.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-2" data-term="agama">
+        <div class="glossary-term"><span class="term-word">Agama</span><span class="term-sanskrit">आगम</span></div>
+        <p class="term-def">The Agamas are a vast body of Sanskrit texts (distinct from the Vedas) that govern the construction, iconography, ritual, and maintenance of temples. The Shaiva Agamas, Vaishnava Agamas (Pancharatra and Vaikhanasa), and Shakta Agamas each prescribe slightly different temple forms and ritual protocols. The Agamas are the source texts for South Indian temple construction and remain in active use today — a living canon that makes the Indian temple tradition among the most continuously documented design disciplines in human history.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-1" data-term="torana">
+        <div class="glossary-term"><span class="term-word">Torana</span><span class="term-sanskrit">तोरण</span></div>
+        <p class="term-def">A ceremonial gateway or arch — among the most ancient elements in Indian architecture. The carved stone toranas of the Great Stupa at Sanchi (1st century BCE–1st century CE) are the earliest surviving examples and among the finest sculptures of the ancient world, their surfaces packed with jataka tale scenes, lotus friezes, and celestial beings. The torana form spread throughout Asia: to Japan as the <em>torii</em> gate, to China as the <em>paifang</em>, to Southeast Asia as temple gateways, and to Korea and Vietnam in modified forms.</p>
+      </div>
+
+      <div class="glossary-item reveal stagger-2" data-term="chaitya">
+        <div class="glossary-term"><span class="term-word">Chaitya</span><span class="term-sanskrit">चैत्य</span></div>
+        <p class="term-def">A Buddhist prayer hall, typically rock-cut and characterised by an apsidal (horseshoe) end containing a stupa, flanked by aisles separated from the nave by rows of columns. The Karla Chaitya (c. 1st century CE, Maharashtra) is the finest surviving example — 37 metres long with 37 octagonal pillars and a barrel-vaulted roof. The chaitya's horseshoe arch window (<em>chaitya arch</em> or <em>chandrasala</em>) became one of the most enduring decorative motifs in Indian and Southeast Asian architecture, appearing as a dormer motif on Hindu temple towers long after the Buddhist tradition was supplanted.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand">ShilpaShastra</p>
+      <p class="footer-body">
+        Dedicated to preserving and celebrating the profound architectural and cosmological traditions of ancient India — where geometry became prayer and stone became sacred.
+      </p>
+    </div>
+    <div>
+      <p class="footer-heading">Explore</p>
+      <ul class="footer-links">
+        <li><a href="#about">Origins &amp; Philosophy</a></li>
+        <li><a href="#vastu">Vastu Shastra</a></li>
+        <li><a href="#mandala">Vastu Mandala</a></li>
+        <li><a href="#temples">Sacred Temples</a></li>
+        <li><a href="#styles">Architectural Styles</a></li>
+        <li><a href="#principles">Design Principles</a></li>
+        <li><a href="#builders">Great Builders</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#secular">Stepwells &amp; Forts</a></li>
+        <li><a href="#geometry">Sacred Geometry</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#gallery">Stone Gallery</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Styles</p>
+      <ul class="footer-links">
+        <li><a href="#">Nagara (North India)</a></li>
+        <li><a href="#">Dravidian (South India)</a></li>
+        <li><a href="#">Vesara (Deccan)</a></li>
+        <li><a href="#">Kalinga (East India)</a></li>
+        <li><a href="#">Vijayanagara</a></li>
+        <li><a href="#">Rock-Cut Traditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>✦ &nbsp; ShilpaShastra — Ancient Indian Architecture &amp; Vastu Shastra &nbsp; ✦</p>
+    <p style="margin-top:8px;font-size:.7rem;letter-spacing:.1em;color:#5A4030;">Images generated for educational purposes</p>
+  </div>
+</footer>
+
+<script>
+  // Glossary live search filter
+  function filterGlossary(query) {
+    const q = query.toLowerCase().trim();
+    document.querySelectorAll('.glossary-item').forEach(item => {
+      const term = item.getAttribute('data-term') || '';
+      const text = item.innerText.toLowerCase();
+      item.classList.toggle('hidden', q.length > 0 && !text.includes(q) && !term.includes(q));
+    });
+  }
+
+  // Style tabs switcher
+  function switchStyle(btn, id) {
+    document.querySelectorAll('.style-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.style-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = document.getElementById('style-' + id);
+    if (panel) {
+      panel.classList.add('active');
+      // Re-trigger reveal for panel contents
+      panel.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+        el.classList.add('visible');
+      });
+    }
+  }
+
+  // Nav shrink on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Images loaded from Unsplash CDN — no fallback needed
+</script>
+</body>
+</html>
